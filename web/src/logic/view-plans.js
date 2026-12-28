@@ -65,7 +65,7 @@ export function runView(run) {
   const outcome = OUTCOME[run.outcome];
   const text = failed.length > 0 && !single ? t`${list(failed.map(i => i.title))} 失败` : single && run.outcome === 'Succeeded' ? t`已完成` : outcome.text;
   return {
-    title: single ? run.items[0].title : run.plans?.length ? t`计划「${list(run.plans)}」` : t`手动队列`,
+    title: single ? run.items[0].title : run.plans?.length ? t`计划「${list(run.plans)}」` : run.plans ? t`队列` : t`手动队列`,
     tone: outcome.tone,
     // What a stopped run had not come to is only counted by project, so it is left out.
     text: single ? [run.items[0].task, text].filter(Boolean).join(' · ') : run.outcome === 'Cancelled' ? text : t`${run.items.length} 个任务 · ${text}`,

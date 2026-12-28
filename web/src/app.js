@@ -48,7 +48,7 @@ onRender(({ status, snapshot }) => {
 
   tabs[0].classList.toggle('live', status === 'online' && !!snapshot?.projects.some(isActive));
   // The 运行 page shows the countdown itself; on the others it must not go unnoticed.
-  const countdown = status === 'online' ? snapshot?.power.countdown : null;
+  const countdown = status === 'online' ? snapshot?.power?.countdown : null;
   $('alert').hidden = !countdown || state.tab === 'home';
   if (countdown) {
     text($('alert-text'), t`${secondsUntil(countdown.endsAt, Date.now(), state.offset)} 秒后${countdown.label}`);

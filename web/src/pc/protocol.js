@@ -193,7 +193,7 @@
  * @property {string} id
  * @property {string} day                                     yyyy-MM-dd, by the PC's daily reset hour.
  * @property {boolean} queue                                  A queue or a plan, and not a single task.
- * @property {string[] | null} plans                          The names of the plans.
+ * @property {string[] | null} plans                          The names of the plans; empty when the PC does not know.
  * @property {string} startedAt
  * @property {string} endedAt
  * @property {'Succeeded' | 'PartialFailed' | 'Failed' | 'Cancelled'} outcome

@@ -20,17 +20,28 @@ export const TYPES = {
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const pause = ms => new Promise(done => setTimeout(done, ms));
 
+const BASIC = ['startQueue', 'stopQueue', 'runProject', 'stopProject', 'getScreen', 'getLog', 'getRuns', 'getRunPicture'];
+/** What is left of a state when a PC can do no more than that. What it does not know is not there. */
+function onlyBasic({ time, today, queue, projects, runsRev }, { name, note, version, app, speaks }) {
+  return {
+    time, today, runsRev, pc: { name, note, version, app, speaks }, queue: { ...queue, plans: [] },
+    projects: projects.map(({ id, title, subtitle, icon, inQueue, runState, queueStatus, message, step, target, task, canRun, canStop, blocked, startedAt, hasScreen, screenAt }) =>
+      ({ id, title, subtitle, icon, inQueue, runState, queueStatus, message, step, target, task, canRun, canStop, blocked, startedAt, hasScreen, screenAt }))
+  };
+}
+
 /**
  * @param {string[]} keys Keys of phones that are paired already.
  * @param language What OK-Manager speaks there.
+ * @param {boolean} basic Whether it can only be watched, started and stopped: no plans, no games, nothing to change.
  * @param patch Changes a file of the page on its way out: { '/src/x.js': code => code }.
  */
-export async function pretendPc({ port, host = '127.0.0.1', name = 'GAMING-PC', keys = [], language = 'zh-Hans', patch = {} }) {
+export async function pretendPc({ port, host = '127.0.0.1', name = 'GAMING-PC', keys = [], language = 'zh-Hans', basic = false, patch = {} }) {
   const demo = createDemoPc(), waiting = new Set();
   let rev = 0, sent = '', latest = null, runsRev = null, writing = false;
 
   const pc = {
-    name, demo, language,
+    name, demo, language, basic,
     snapshot: null,        // What the app is told, while the demo may be a little ahead.
     offered: version,      // The version of the app that can be downloaded from it.
     slow: 0,               // ms between the end of a run and the moment it can be asked for, as on a PC with a busy disk.
@@ -62,14 +73,16 @@ export async function pretendPc({ port, host = '127.0.0.1', name = 'GAMING-PC', 
     const reply = { ok: true, rev: `r.${rev}`, time: pc.snapshot.time };
     if (after === reply.rev) return reply; // Nothing has changed.
     const about = { name, note: null, version: '0.1.64', app: pc.offered, language: pc.language, speaks: pc.language };
-    return { ...reply, snapshot: { ...pc.snapshot, pc: about } };
+    return { ...reply, snapshot: pc.basic ? onlyBasic(pc.snapshot, about) : { ...pc.snapshot, pc: about } };
   }
 
   async function command(body) {
     pc.asked.push(['command', body]);
+    if (pc.basic && !BASIC.includes(body.cmd)) return { ok: false, error: '电脑不认识这个操作。' };
     if (body.cmd === 'setLanguage') { pc.language = body.key; pc.changed(); return { ok: true }; }
     const reply = await demo.send(body);
     if (body.cmd === 'getRuns' && writing) reply.runs = reply.runs.slice(1);
+    if (body.cmd === 'getRuns' && pc.basic) reply.runs = reply.runs.map(run => ({ ...run, plans: [] })); // It cannot tell a plan from the queue.
     return !body.cmd.startsWith('get') && reply.ok ? { ...reply, rev: `r.${rev}` } : reply;
   }
 

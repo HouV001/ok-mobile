@@ -24,6 +24,7 @@ export default {
   '在电脑的 OK-Manager 里打开「设置 → 手机连接」，点「添加手机」，把配对码填到这里。这个浏览器只要填一次。':
     'Open “Settings → Phone access” in OK-Manager on the PC, click “Add a phone”, and type the pairing code here. This browser needs it only once.',
   '下载安卓 App，关掉以后也能通知你': 'Get the Android app for notifications',
+  '请在电脑的 OK-Manager 里，选择哪些项目加入队列。': 'Please choose in OK-Manager on the PC which projects are in the queue.',
   '安卓 App': 'Android app', 跟随电脑: 'Same as the PC',
   '关掉以后，也能告诉你任务跑完了': 'Tells you when a task has finished, even when it is closed',
   '不装 App 能用吗': 'Does it work without the app?',
@@ -121,7 +122,7 @@ export default {
   '电脑已{0}': what => ({ Sleep: 'The PC is asleep', Hibernate: 'The PC is hibernating', 'Shut down': 'The PC has shut down' })[what] ?? `PC: ${what}`,
   '任务跑完后，按你的设置执行的。要继续用，请先打开电脑。': 'As you had set it for the end of the run. Turn the PC on to go on.',
   正在停止队列: 'Stopping the queue', '正在停止 {0}': 'Stopping {0}', '正在运行 {0}': 'Running {0}',
-  手动队列: 'Queue', 手动队列和计划: 'The queue and the plans', 其他项目: 'Other projects', '{0} 个任务': count => n(count, 'task'), 正在停止计划: 'Stopping the plan', '{0} 个任务正在运行': '{0} tasks are running',
+  队列: 'Queue', 手动队列: 'Queue', 手动队列和计划: 'The queue and the plans', 其他项目: 'Other projects', '{0} 个任务': count => n(count, 'task'), 正在停止计划: 'Stopping the plan', '{0} 个任务正在运行': '{0} tasks are running',
   '正在跑「{0}」。': 'Doing “{0}”.', 停止任务: 'Stop the task', '单独运行，不影响队列和计划。': 'Running on its own, apart from the queue and the plans.',
   '手动队列，点「开始队列」才会运行。': 'The queue runs when you tap “Start the queue”.', '手动队列，也会自动开始：{0}。': 'The queue also starts by itself: {0}.', '计划「{0}」': 'Plan “{0}”', '计划「{0}」。': 'Plan “{0}”.',
   '计划「{0}」{1} {2} 自动开始。': (plan, day, time) => `“${plan}” starts by itself: ${day}, ${time}.`, '计划「{0}」停用了，不会自动开始。': '“{0}” is switched off and does not start by itself.',

@@ -110,6 +110,7 @@ onRender(() => {
   $('setup-pc').hidden = !pc?.version;
   if (pc?.version) {
     text($('setup-pc-version'), pc.version);
+    $('setup-pc-language').hidden = !pc.language;
     text($('setup-pc-language').querySelector('strong'), pc.language === FOLLOW_WINDOWS ? t`跟随 Windows` : LANGUAGES[pc.language] ?? '');
   }
 

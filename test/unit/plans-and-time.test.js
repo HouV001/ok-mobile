@@ -75,6 +75,7 @@ const run = (day, outcome, items, queue = true) => ({ id: day + outcome, day, qu
 test('a run says whether it was the queue, a plan or one task, and what failed', () => {
   assert.deepEqual(runView(run('2026-12-27', 'PartialFailed', [item('A'), item('B', 'Failed')])), { title: '手动队列', tone: 'bad', text: '2 个任务 · B 失败', time: '07:00', took: '1 小时 18 分' });
   assert.equal(runView({ ...run('2026-12-27', 'Succeeded', [item('A'), item('B')]), plans: ['每日', '周常'] }).title, '计划「每日、周常」');
+  assert.equal(runView({ ...run('2026-12-27', 'Succeeded', [item('A'), item('B')]), plans: [] }).title, '队列'); // A PC that cannot tell.
   const single = more => runView(run('2026-12-27', more.status ?? 'Succeeded', [{ ...item('A'), ...more }], false));
   assert.deepEqual([single({}).title, single({}).text, single({ task: '每日任务' }).text], ['A', '已完成', '每日任务 · 已完成']);
   assert.equal(single({ status: 'Failed' }).text, '失败');

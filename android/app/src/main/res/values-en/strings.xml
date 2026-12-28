@@ -17,6 +17,7 @@
     <string name="one_failed">%1$s failed</string>
     <string name="one_stopped">%1$s was stopped</string>
     <string name="the_queue">The queue</string>
+    <string name="some_queue">The queue</string>
     <string name="the_plan">The plan “%1$s”</string>
     <string name="run_done">%1$s is done</string>
     <string name="all_good">All of them went well (%1$d).</string>

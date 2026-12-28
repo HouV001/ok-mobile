@@ -186,7 +186,9 @@ final class Results {
             if (text.isEmpty() && !only.isNull("task")) text = only.getString("task");
         } else {
             JSONArray plans = run.optJSONArray("plans");
-            String what = plans == null ? words.getString(R.string.the_queue) : words.getString(R.string.the_plan, join(plans));
+            // Some PCs cannot tell a plan from the queue, and say so with an empty list.
+            String what = plans == null ? words.getString(R.string.the_queue) : plans.length() == 0 ? words.getString(R.string.some_queue)
+                    : words.getString(R.string.the_plan, join(plans));
             title = outcome.equals("Succeeded") ? words.getString(R.string.run_done, what)
                     : outcome.equals("Cancelled") ? words.getString(R.string.run_stopped, what) : words.getString(R.string.run_failed, what, failed.size());
             if (outcome.equals("Succeeded")) text = words.getString(R.string.all_good, items.length());

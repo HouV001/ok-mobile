@@ -12,7 +12,7 @@ import { createRun, drawRun, justEnded } from './runs.js';
 import { command, link, online, onLeave, onRender, render, state, wished } from '../core/store.js';
 import { elapsed } from '../logic/time.js';
 import { gameOf, leftOpen } from '../logic/view-games.js';
-import { firstList, heroView, itemsOf, landing, planOf, runOf, taskFor, taskLine } from '../logic/view.js';
+import { canChange, firstList, heroView, itemsOf, landing, planOf, runOf, taskFor, taskLine } from '../logic/view.js';
 
 let editing = false;
 let dragging = null;
@@ -77,8 +77,8 @@ function drawHero() {
   });
 
   $('try-demo').hidden = view.mode !== 'new';
-  $('after').hidden = !['idle', 'live'].includes(view.mode);
   const power = state.snapshot?.power;
+  $('after').hidden = !power || !['idle', 'live'].includes(view.mode);
   if (power) {
     const key = wished('power', power.action);
     const label = power.options.find(o => o.key === key)?.label ?? '';
@@ -199,7 +199,7 @@ function drawLists() {
   text($('others').querySelector('h2'), `${t`其他项目`} · ${others.length}`);
   drawRows($('others'), others.map(({ id }) => ({ row: id, id, key: null })), true);
 
-  $('edit').hidden = !queue && !plan;
+  $('edit').hidden = !plan && !(queue && snapshot.projects.some(canChange));
   $('edit').disabled = !online();
   text($('edit'), editing ? t`完成` : t`编辑`);
   $('edit').onclick = () => { if (plan) editPlan(plan); else { editing = !editing; render(); } };

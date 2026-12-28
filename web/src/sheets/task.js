@@ -11,7 +11,7 @@ import { ask } from '../parts/sheets.js';
 import { command, online, onLeave, onRender, render, state, wished } from '../core/store.js';
 import { gameOf, pageOf } from '../logic/view-games.js';
 import { taskText } from '../logic/view-plans.js';
-import { isActive, planOf, projectAction, taskLine, taskOf } from '../logic/view.js';
+import { canChange, isActive, planOf, projectAction, taskLine, taskOf } from '../logic/view.js';
 
 let shown = null; // { id, plan, n, key } while the sheet is open
 
@@ -49,6 +49,7 @@ function draw() {
   const wish = plan ? `planTask:${plan.id}/${n}` : `task:${id}`, locked = !online() || (plan ? false : !project.canEdit);
   text($('project-task').querySelector('strong'), wished(wish, plan ? taskText(project, key) : task.label));
   $('project-task').disabled = locked || !project.canPickTask || !own && !plan;
+  $('project-task').hidden = $('project-settings').hidden = !canChange(project);
   $('project-task').onclick = () => void pickTask(id, plan ? key : project.taskKey, plan, (picked, label) =>
     plan ? changeTask(plan.id, n, item => { item.task = picked; }, [wish, label]) : command({ cmd: 'setTask', id, key: picked }, [wish, label]));
   $('project-settings').disabled = !online();
@@ -58,7 +59,7 @@ function draw() {
   if (plan) drawSwitch($('project-together'), wished(`${wish}/together`, entry.together), { waiting: state.wishes.has(`${wish}/together`), disabled: locked });
   $('project-together').onclick = () => void changeTask(plan.id, n, item => { item.together = !entry.together; }, [`${wish}/together`, !entry.together]);
   const queue = `queue:${id}`;
-  $('project-queue').hidden = !own;
+  $('project-queue').hidden = !own || !canChange(project);
   drawSwitch($('project-queue'), wished(queue, project.inQueue), { waiting: state.wishes.has(queue), disabled: locked });
   $('project-queue').onclick = () => void command({ cmd: 'setInQueue', id, on: !project.inQueue }, [queue, !project.inQueue]);
 

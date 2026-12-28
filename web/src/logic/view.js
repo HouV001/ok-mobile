@@ -62,6 +62,9 @@ export function taskLine(project, key = null, step = null) {
   return { tone, text: tone === 'bad' ? text : [project.canPickTask && task.label, text].filter(Boolean).join(' · ') || project.subtitle || '' };
 }
 
+/** Some PCs can only be watched, started and stopped. They do not say whether something can be changed, not even that it cannot. */
+export const canChange = project => project?.canEdit !== undefined;
+
 export const planOf = (snapshot, id) => id === null ? null : snapshot.schedule?.plans.find(p => p.id === id) ?? null;
 
 /** The tasks of a list in their order: of a plan, or of the manual queue without one. */
@@ -128,7 +131,7 @@ export function heroView({ status, snapshot, reason = null, lost = false, pendin
   const { pc, queue, projects, power } = snapshot;
   const active = projects.filter(isActive);
   if (queue.state !== 'idle' || active.length > 0) return runningView(snapshot, active);
-  if (power.countdown) {
+  if (power?.countdown) {
     const { label, endsAt } = power.countdown;
     return {
       mode: 'countdown', title: t`${secondsUntil(endsAt, now, offset)} 秒后${label}`, note: t`任务已经跑完。现在取消，电脑就会一直开着。`,
@@ -142,7 +145,7 @@ export function heroView({ status, snapshot, reason = null, lost = false, pendin
 function offlineView(snapshot, reason, lost, now, offset) {
   const action = lost ? { kind: 'connect', label: t`重新配对`, disabled: false } : { kind: 'retry', label: t`重新连接`, disabled: false };
   // The last thing heard was a countdown that has run out: the PC did what it was told, nothing is wrong.
-  const countdown = snapshot?.power.countdown;
+  const countdown = snapshot?.power?.countdown;
   return countdown && secondsUntil(countdown.endsAt, now, offset) <= 1
     ? { mode: 'offline', title: t`电脑已${countdown.label}`, note: t`任务跑完后，按你的设置执行的。要继续用，请先打开电脑。`, focus: null, steps: [], action }
     : { mode: 'offline', title: t`连不上电脑`, note: reason ?? t`请确认电脑开着、没有睡眠，并且 OK-Manager 正在运行。`, focus: null, steps: [], action };
@@ -187,7 +190,7 @@ function idleView(snapshot, plan, pending) {
   const items = itemsOf(snapshot, plan), total = items.length, which = whenText(snapshot, plan);
   if (total === 0) {
     return {
-      mode: 'idle', title: plan ? t`计划里没有任务` : t`手动队列是空的`, note: plan ? which : t`点下面的「编辑」，选择哪些项目加入队列。`,
+      mode: 'idle', title: plan ? t`计划里没有任务` : t`手动队列是空的`, note: plan ? which : snapshot.projects.some(canChange) ? t`点下面的「编辑」，选择哪些项目加入队列。` : t`请在电脑的 OK-Manager 里，选择哪些项目加入队列。`,
       focus: null, steps: [], action: null
     };
   }

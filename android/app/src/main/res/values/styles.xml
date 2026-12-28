@@ -17,6 +17,7 @@
     <string name="one_failed">%1$s 失败</string>
     <string name="one_stopped">%1$s 已停止</string>
     <string name="the_queue">手动队列</string>
+    <string name="some_queue">队列</string>
     <string name="the_plan">计划「%1$s」</string>
     <string name="run_done">%1$s 跑完了</string>
     <string name="all_good">%1$d 个任务都成功了。</string>
