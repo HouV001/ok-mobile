@@ -1,6 +1,7 @@
 // Builds the Android app into dist/.
 //   npm run apk:dev       ok-mobile-dev.apk, another app beside the real one, for trying things out
-//   npm run apk:release   ok-mobile.apk, the one for phones, signed with the key that local.json names
+//   npm run apk:release   ok-mobile.apk, the one for phones, signed with the key that local.json names. OK-Manager takes it
+//                         along. The same file named after its version, OK-Mobile-v1.2.3.apk, is the one to hand out
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,6 +46,13 @@ const [gradle, first] = process.platform === 'win32' ? ['cmd.exe', ['/c', '.\\gr
 const { status } = spawnSync(gradle, [...first, kind.task, '--no-daemon', '--console=plain', '-q'], { cwd: join(ROOT, 'android'), env, stdio: 'inherit' });
 if (status !== 0) stop('没有构建成功。');
 
+const built = join(ROOT, 'android/app/build/outputs/apk', kind.built);
 mkdirSync(join(ROOT, 'dist'), { recursive: true });
-copyFileSync(join(ROOT, 'android/app/build/outputs/apk', kind.built), join(ROOT, 'dist', kind.named));
+copyFileSync(built, join(ROOT, 'dist', kind.named));
 console.log(`好了：dist/${kind.named}`);
+// One with the test key is for nobody else, so it gets no such name.
+if (process.argv[2] === 'release' && local.key !== 'test') {
+  const named = `OK-Mobile-v${JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version}.apk`;
+  copyFileSync(built, join(ROOT, 'dist', named));
+  console.log(`发布和传网盘用这个，文件名里有版本号：dist/${named}`);
+}

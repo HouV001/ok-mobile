@@ -6,21 +6,18 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { extname, join, sep } from 'node:path';
+import { TYPES } from './pretend-pc.js';
 
 const WEB = join(import.meta.dirname, '../web');
 const APK = join(import.meta.dirname, '../dist/ok-mobile-dev.apk');
 const port = Number(process.env.PORT) || 5180;
 const host = process.env.HOST;
-const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.apk': 'application/vnd.android.package-archive'
-};
 
 const server = createServer(async (request, response) => {
   try {
     const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const file = path === '/ok-mobile-dev.apk' ? APK : join(WEB, path.endsWith('/') ? `${path}index.html` : path);
-    const type = TYPES[extname(file)];
+    const type = file === APK ? 'application/vnd.android.package-archive' : TYPES[extname(file)];
     if (!type || (file !== APK && !file.startsWith(WEB + sep))) throw new Error('not served');
     const body = await readFile(file);
     response.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(body);

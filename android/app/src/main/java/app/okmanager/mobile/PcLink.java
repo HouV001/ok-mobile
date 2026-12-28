@@ -113,8 +113,9 @@ final class PcLink {
                 host.openSettings(body.getString("for"));
                 return done();
             case "open":
-                // The download page of a paired PC; the page cannot name another address.
-                return host.open(Uri.parse("http://" + pc(body).address + ":" + Line.PORT + "/")) ? done() : refuse("browser");
+                // The download page of a paired PC; the page cannot name another address. A PC that has the whole page for
+                // browsers there goes on to the download when it sees the end, and an older one does not mind it.
+                return host.open(Uri.parse("http://" + pc(body).address + ":" + Line.PORT + "/#app")) ? done() : refuse("browser");
             case "source":
                 return host.open(Uri.parse(SOURCE)) ? done() : refuse("browser");
             default:

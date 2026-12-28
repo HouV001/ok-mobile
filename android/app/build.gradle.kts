@@ -6,7 +6,8 @@ plugins {
 }
 
 // package.json has the version, for everything. Android also wants a number that grows: 1.2.3 becomes 10203.
-val appVersion = (JsonSlurper().parse(rootDir.resolveSibling("package.json")) as Map<*, *>)["version"] as String
+// Read this way, Gradle notices when it changes. Otherwise it would go on with what it has kept from the last time.
+val appVersion = (JsonSlurper().parseText(providers.fileContents(rootProject.layout.projectDirectory.file("../package.json")).asText.get()) as Map<*, *>)["version"] as String
 val appVersionCode = appVersion.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
 
 android {

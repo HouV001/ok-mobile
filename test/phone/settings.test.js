@@ -95,7 +95,7 @@ test('a new version, the help and the source code are in the settings', async ()
   phone.launch(); // Back to the page as it was left.
   await phone.tap('OK-Mobile 版本', 800);
   await phone.tap('去下载', 1500);
-  await opened(`http://${PC_ADDRESS}:5181/`);
+  await opened(`http://${PC_ADDRESS}:5181/`); // Android leaves out of its log what comes after that.
 });
 
 test('one can be sent to see whether it pops up, and is listed with the others', async () => {

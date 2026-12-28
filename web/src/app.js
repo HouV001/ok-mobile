@@ -4,7 +4,7 @@ import { endEditing } from './pages/home.js';
 import { list, t } from './core/i18n.js';
 import { ask as askApp } from './pc/link.js';
 import { lookAgain } from './sheets/notices.js';
-import { openLink } from './sheets/pcs.js';
+import { appPage, offerApp, openLink, pair } from './sheets/pcs.js';
 import './pages/runs.js';
 import { offerToTell, updateWaiting } from './pages/settings.js';
 import { closeTop } from './parts/sheets.js';
@@ -109,4 +109,19 @@ window.okBack = () => {
 // Clocks: running times, the countdown and "in 5 minutes".
 setInterval(() => { if (!document.hidden && state.snapshot) render(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
-void start();
+
+/** In a browser, Back would leave the page at once. Here it first closes what is open, as it does in the app. */
+function holdBack() {
+  const hold = () => { if (!history.state?.held) history.pushState({ held: true }, ''); };
+  addEventListener('click', hold, true); // What a page adds before anybody has touched it is skipped by Back.
+  addEventListener('popstate', () => { if (window.okBack()) hold(); else history.back(); });
+}
+
+void start().then(() => {
+  if (!state.here) return;
+  // The app opens this address when there is a newer version of it to download.
+  if (location.hash === '#app') location.replace(appPage());
+  offerApp();
+  holdBack();
+  if (!link) pair();
+});

@@ -2,7 +2,7 @@ import { createDemoPc } from '../demo/demo-pc.js';
 import { $, text } from './dom.js';
 import { t } from './i18n.js';
 import { ask, createPcLink } from '../pc/link.js';
-import { readPrefs } from './prefs.js';
+import { followPc, readPrefs } from './prefs.js';
 import { clockOffset } from '../logic/time.js';
 
 const NO_ANSWER_AFTER = 12000;
@@ -12,7 +12,8 @@ export let link = null; // Changes when the user turns to another PC, so always 
 export const state = {
   status: 'connecting', reason: null, lost: false, snapshot: null, offset: 0, tab: 'home',
   game: null, // The game whose page is open.
-  canConnect: false, // Only inside the app. A page in a browser cannot reach a PC and shows the demo.
+  canConnect: false, // In the app, and in a browser when the PC has served the page. Everywhere else it shows the demo.
+  here: false,       // The PC has served the page itself: there is only this one, and what the app does is not there.
   app: null,         // { version } of the Android app.
   cutOff: false,     // The phone stopped the app while it was watching a run or waiting for a plan, so that was not told in time.
   pcs: [],           // The paired PCs: { id, name, label, address }. The label is the user's own name for it.
@@ -96,7 +97,10 @@ export function use(next) {
       known.name = snapshot.pc.name;
       void ask('edit', { pc: known.id, name: known.name }).catch(() => {});
     }
-    if (snapshot && status === 'online') state.offset = clockOffset(snapshot.time, Date.now());
+    if (snapshot && status === 'online') {
+      state.offset = clockOffset(snapshot.time, Date.now());
+      if (!next.demo) followPc(snapshot.pc.speaks);
+    }
     render();
   });
   link.open();
@@ -121,8 +125,9 @@ export function useNothing() {
 
 export async function start() {
   const known = await ask('who').catch(() => null);
-  readPrefs(known?.prefs);
-  Object.assign(state, { canConnect: known !== null, app: known?.app ?? null, cutOff: !!known?.cutOff, pcs: known?.pcs ?? [] });
+  readPrefs(known?.prefs, known?.language);
+  Object.assign(state, { canConnect: known !== null, here: !!known?.here, app: known?.app ?? null, cutOff: !!known?.cutOff, pcs: known?.pcs ?? [] });
+  if (state.here) document.documentElement.dataset.from = 'here';
   const last = state.pcs.find(pc => pc.id === known?.pc) ?? state.pcs[0];
   if (!known) use(createDemoPc());
   else if (last) use(createPcLink(last));

@@ -27,12 +27,12 @@ body:
     attributes:
       label: 电脑上的 OK-Manager 版本 / OK-Manager version
       description: 连上电脑以后，也在 App 的「设置」页。Also on the Settings page, once the PC is connected.
-      placeholder: 0.1.64
+      placeholder: 0.1.66-phone.2
 
   - type: input
     id: phone
     attributes:
-      label: 手机型号和安卓版本 / Phone and Android version
+      label: 手机型号和系统，或者浏览器 / Phone and system, or browser
       placeholder: Pixel 9, Android 16
     validations:
       required: true

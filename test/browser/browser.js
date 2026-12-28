@@ -45,8 +45,9 @@ export async function serve({ patch = {}, answer = () => null } = {}) {
  *   shot     keeps a picture in test/browser/shots/, when SHOTS=1 is set
  *   app      what `at` has made
  * @param {() => Promise} [options.at] Makes the server for the page, like the pretend Android app. Without it the demo is shown.
+ * @param {RegExp} [options.expected] What the console of the browser may say, because the test brings it about.
  */
-export function run(name, body, { patch = {}, width = 390, height = 844, scheme = 'light', language = 'zh-CN', seconds = 90, at = null } = {}) {
+export function run(name, body, { patch = {}, width = 390, height = 844, scheme = 'light', language = 'zh-CN', seconds = 90, at = null, expected = null } = {}) {
   test(name, { timeout: seconds * 1000 }, async context => {
     const server = at ? await at() : await serve({ patch: { '/src/demo/demo-pc.js': fast, ...patch } });
     const browser = await launch(), checks = [];
@@ -71,7 +72,7 @@ export function run(name, body, { patch = {}, width = 390, height = 844, scheme 
         }
       });
       // A project may have no picture of its own, and in a browser there is no app around the page to ask.
-      const complaints = page.complaints.filter(text => !(/404/.test(text) && /icons\/projects\/|\/pc\/who/.test(text)));
+      const complaints = page.complaints.filter(text => !(/404/.test(text) && /icons\/projects\/|\/pc\/who/.test(text)) && !expected?.test(text));
       check('the console of the browser stays quiet', complaints.length === 0, complaints);
     } finally {
       await Promise.all(checks);

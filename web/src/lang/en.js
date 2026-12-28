@@ -21,6 +21,16 @@ export default {
   重新配对: 'Pair again', 重新连接: 'Connect again', '正在连接…': 'Connecting…', 连接: 'Connect', 切换电脑: 'Switch PC', 添加电脑: 'Add a PC',
   '在电脑的 OK-Manager 里打开「设置 → 手机连接」，把那里的地址和配对码填到这里。手机要先打开 Tailscale。':
     'Open “Settings → Phone access” in OK-Manager on the PC, and type the address and the pairing code you find there. Turn on Tailscale on the phone first.',
+  '在电脑的 OK-Manager 里打开「设置 → 手机连接」，点「添加手机」，把配对码填到这里。这个浏览器只要填一次。':
+    'Open “Settings → Phone access” in OK-Manager on the PC, click “Add a phone”, and type the pairing code here. This browser needs it only once.',
+  '下载安卓 App，关掉以后也能通知你': 'Get the Android app for notifications',
+  '安卓 App': 'Android app', 跟随电脑: 'Same as the PC',
+  '关掉以后，也能告诉你任务跑完了': 'Tells you when a task has finished, even when it is closed',
+  '不装 App 能用吗': 'Does it work without the app?',
+  '能，iPhone、平板和别的电脑也行。先装好 Tailscale，登录同一个帐号，再用浏览器打开电脑上「设置 → 手机连接」里的网址，填上配对码。':
+    'Yes, also on an iPhone, a tablet or another computer. Install Tailscale there, sign in to the same account, open the address from “Settings → Phone access” on the PC in a browser, and type the pairing code.',
+  '网页关掉以后，不会通知你任务跑完了。想收到通知，请用安卓 App。': 'Once the page is closed, it cannot tell you when a task has finished. For that, use the Android app.',
+  '这个浏览器会忘掉这台电脑。以后要再用，需要重新配对。': 'This browser forgets the PC. To use it again, you have to pair again.',
   电脑地址: 'PC address', 配对码: 'Pairing code', '6 位数字': '6 digits',
   '请填电脑地址。它在 OK-Manager 的「设置 → 手机连接」里，以 100 开头。': 'Please type the address of the PC. It is in OK-Manager under “Settings → Phone access” and starts with 100.',
   '配对码是 6 位数字，在 OK-Manager 的「设置 → 手机连接」里。': 'The pairing code has 6 digits. It is in OK-Manager under “Settings → Phone access”.',

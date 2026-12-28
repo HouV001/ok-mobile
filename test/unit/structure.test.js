@@ -13,7 +13,7 @@ const MAY_USE = {
   lang: [],
   'core/i18n.js': ['lang'],
   logic: ['core/i18n.js', 'logic'],
-  pc: ['core/i18n.js'],
+  pc: ['core/i18n.js', 'pc'],
   demo: ['core/i18n.js', 'demo'],
   core: ['core', 'logic', 'pc', 'demo'],
   parts: ['core', 'logic', 'pc', 'parts']

@@ -2,7 +2,7 @@
 // sheet of one PC, and pairing with another one.
 import { createDemoPc } from '../demo/demo-pc.js';
 import { $, clone, keyed, text } from '../core/dom.js';
-import { t } from '../core/i18n.js';
+import { currentLanguage, t } from '../core/i18n.js';
 import { ask as askApp, createPcLink } from '../pc/link.js';
 import { ask } from '../parts/sheets.js';
 import { link, nameOf, onRender, render, state, toast, turnTo, use, useNothing } from '../core/store.js';
@@ -92,11 +92,11 @@ $('try-demo').onclick = () => use(createDemoPc());
 
 /** @param pc The PC to pair with again; without it another one is added. */
 export function pair(pc = null) {
-  $('connect-address').value = pc?.address ?? '';
+  $('connect-address').value = state.here ? location.hostname : pc?.address ?? '';
   $('connect-code').value = '';
   say('connect-error', null);
   $('connect').showModal();
-  $(pc ? 'connect-code' : 'connect-address').focus();
+  $(pc || state.here ? 'connect-code' : 'connect-address').focus();
 }
 
 $('connect-form').onsubmit = async event => {
@@ -163,16 +163,29 @@ $('pc-use').onclick = () => { $('pc').close(); pickPc(shown); };
 $('pc-forget').onclick = () => {
   const pc = shown;
   ask({
-    title: t`删除 ${nameOf(pc)}？`, text: t`手机会忘掉这台电脑。以后要再用，需要重新配对。`, button: t`删除`, keep: t`不删除`,
+    title: t`删除 ${nameOf(pc)}？`, button: t`删除`, keep: t`不删除`,
+    text: state.here ? t`这个浏览器会忘掉这台电脑。以后要再用，需要重新配对。` : t`手机会忘掉这台电脑。以后要再用，需要重新配对。`,
     act: async () => {
-      const current = isCurrent(pc);
-      await askApp('forget', { pc: pc.id }).catch(() => {});
+      const current = isCurrent(pc), reply = await askApp('forget', { pc: pc.id }).catch(failed);
+      // Only the PC can take the key from a browser. The app forgets it by itself, whether the PC hears of it or not.
+      if (state.here && !reply.ok && !reply.forgotten) { toast(reply.error); return; }
       state.pcs = state.pcs.filter(other => other !== pc);
       if ($('pc').open) $('pc').close();
       if (current) state.pcs.length ? turnTo(state.pcs[0]) : useNothing();
       render();
     }
   });
+};
+
+/** The page with the download of the app, in the same language. */
+export const appPage = () => `app?language=${currentLanguage()}`;
+
+// In a browser there is also the app to be had, for phones it runs on.
+export const offerApp = () => {
+  for (const button of document.querySelectorAll('.get-app')) {
+    button.hidden = !/Android/.test(navigator.userAgent);
+    button.onclick = () => { location.href = appPage(); };
+  }
 };
 
 onRender(() => { drawLink(); drawPc(); });

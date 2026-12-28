@@ -1,6 +1,8 @@
-// A real PC. The page cannot reach it by itself: the Android app around it answers these addresses (PcLink.java),
-// goes to the PC over Tailscale, and keeps the PCs' addresses and keys to itself.
+// A real PC. In the app the page cannot reach it by itself: the Android app around it answers these addresses (PcLink.java),
+// goes to the PC over Tailscale, and keeps the PCs' addresses and keys to itself. In a browser, the PC itself has served the
+// page, and here.js goes to it.
 import { t } from '../core/i18n.js';
+import { askHere, meet } from './here.js';
 
 const RETRY = 4000;
 const QUICK = 300;
@@ -17,13 +19,21 @@ const WHY = {
   browser: () => t`这部手机上没有可以打开网页的浏览器。`
 };
 
-/** Always answers { ok, error, ... }; throws only when there is no app around the page. */
-export async function ask(what, body = null) {
+let here = false; // Whether it was the PC that has served this page.
+
+async function askAround(what, body) {
   const response = await fetch(`/pc/${what}`, {
     cache: 'no-store', headers: body ? { 'X-Body': encodeURIComponent(JSON.stringify(body)) } : {}
   });
   if (!response.ok) throw new Error(t`这里连不了电脑。`);
   const reply = await response.json();
+  here = !!reply.here;
+  return here ? meet(reply) : reply;
+}
+
+/** Always answers { ok, error, ... }; throws only when there is neither an app around the page nor a PC behind it. */
+export async function ask(what, body = null) {
+  const reply = await (here ? askHere : askAround)(what, body);
   if (reply.why) reply.error = WHY[reply.why]?.() ?? reply.why;
   return reply;
 }

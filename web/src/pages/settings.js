@@ -41,7 +41,7 @@ $('setup-demo').onclick = () => { use(createDemoPc()); document.querySelector('.
 
 $('setup-language').onclick = () => void choose({
   title: t`语言`, selected: prefs.language,
-  options: [{ key: 'system', label: t`跟随系统`, hint: LANGUAGES[systemLanguage()] }, ...Object.entries(LANGUAGES).map(([key, label]) => ({ key, label }))],
+  options: [{ key: 'system', label: state.here ? t`跟随电脑` : t`跟随系统`, hint: LANGUAGES[systemLanguage()] }, ...Object.entries(LANGUAGES).map(([key, label]) => ({ key, label }))],
   pick: async key => {
     await change('language', key);
     const next = currentLanguage(), pc = state.snapshot?.pc;
@@ -100,7 +100,7 @@ onRender(() => {
   $('setup-add').hidden = !state.canConnect;
   $('setup-demo').hidden = !!link?.demo;
 
-  text($('setup-language').querySelector('strong'), prefs.language === 'system' ? t`跟随系统` : LANGUAGES[prefs.language]);
+  text($('setup-language').querySelector('strong'), prefs.language !== 'system' ? LANGUAGES[prefs.language] : state.here ? t`跟随电脑` : t`跟随系统`);
   text($('setup-theme').querySelector('strong'), t(THEME_NAMES[prefs.theme]));
   // These need the Android app around the page.
   for (const key of ['notify', 'awake', 'sparing']) { $(`setup-${key}`).hidden = !state.app; drawSwitch($(`setup-${key}`), prefs[key]); }
@@ -114,8 +114,8 @@ onRender(() => {
   }
 
   const version = $('setup-version'), waiting = updateWaiting();
-  version.hidden = !state.app;
+  version.hidden = !state.app && !(state.here && pc?.app);
   version.disabled = !waiting;
   version.classList.toggle('news', waiting);
-  text(version.querySelector('strong'), waiting ? t`${state.app.version}，有新版本 ${state.snapshot.pc.app}` : state.app?.version ?? '');
+  text(version.querySelector('strong'), waiting ? t`${state.app.version}，有新版本 ${state.snapshot.pc.app}` : (state.app ? state.app.version : pc?.app) ?? '');
 });

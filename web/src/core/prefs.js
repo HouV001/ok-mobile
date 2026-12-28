@@ -12,8 +12,10 @@ export const prefs = { language: 'system', theme: 'system', notify: false, awake
 
 const KEPT = 'ok-mobile';
 let inApp = false;
+let pcLanguage = null; // In a browser: that of the PC that has served the page. What it says is in that language, too.
 
-export const systemLanguage = () => languageFor(globalThis.navigator?.language);
+/** The language without a choice of one's own. */
+export const systemLanguage = () => pcLanguage ?? languageFor(globalThis.navigator?.language);
 
 function apply() {
   setLanguage(prefs.language in LANGUAGES ? prefs.language : systemLanguage());
@@ -25,11 +27,22 @@ function apply() {
 
 const take = saved => { for (const key of Object.keys(prefs)) if (typeof saved?.[key] === typeof prefs[key]) prefs[key] = saved[key]; };
 
-/** @param saved What the app around the page has kept; undefined in a browser. */
-export function readPrefs(saved) {
+/**
+ * @param saved What the app around the page has kept; undefined in a browser.
+ * @param language That of the PC, when it has served the page itself.
+ */
+export function readPrefs(saved, language = null) {
   inApp = saved !== undefined;
+  pcLanguage = language in LANGUAGES ? language : null;
   if (inApp) take(saved);
   else try { take(JSON.parse(localStorage.getItem(KEPT))); } catch { /* A browser that keeps nothing. */ }
+  apply();
+}
+
+/** The PC speaks another language now. */
+export function followPc(language) {
+  if (pcLanguage === null || language === pcLanguage || !(language in LANGUAGES)) return;
+  pcLanguage = language;
   apply();
 }
 
