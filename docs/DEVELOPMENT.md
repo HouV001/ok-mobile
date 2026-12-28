@@ -154,6 +154,8 @@ keytool -genkeypair -keystore ok-mobile.keystore -alias ok-mobile -keyalg RSA -k
 
 然后在 `local.json` 里写上密钥、别名和密码文件的位置。
 
+正式证书的指纹写在[安装和配对](getting-started.md#安装)里，发布前核对一下：`apksigner verify --print-certs dist/ok-mobile.apk`。
+
 只给自己的手机用时，可以把 `local.json` 里的 `key` 写成 `"test"`，用本机的测试签名。这样的安装包不要发布。
 
 ## 和 OK-Manager 的关系
