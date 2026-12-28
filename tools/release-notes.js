@@ -1,7 +1,8 @@
 // The notes of a release, out of both changelogs. Fails when the version is missing there, has no date yet, or is not the
 // one in package.json, so a tag that was set too early does not become a release.
-//   node tools/release-notes.js v1.2.3
-import { readFileSync } from 'node:fs';
+//   node tools/release-notes.js v1.2.3                 shows them
+//   node tools/release-notes.js v1.2.3 dist/notes.md   writes them into a file
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const read = name => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
@@ -25,6 +26,7 @@ export function releaseNotes(tag, { version = JSON.parse(read('package.json')).v
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try { process.stdout.write(releaseNotes(process.argv[2])); }
+  const [tag, file] = process.argv.slice(2);
+  try { file ? writeFileSync(file, releaseNotes(tag)) : process.stdout.write(releaseNotes(tag)); }
   catch (error) { console.error(error.message); process.exit(1); }
 }

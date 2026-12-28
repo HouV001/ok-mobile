@@ -1,7 +1,7 @@
 name: Release
 
-# Push v1.2.3 to get a draft with the notes of that version. The app is signed on the maintainer's computer and added there by
-# hand, so the key is never on GitHub. See docs/DEVELOPMENT.md.
+# Push v1.2.3 to test that version once more, and to check that its number and its notes are right. The maintainer publishes it
+# afterwards from the computer that has the key, see docs/DEVELOPMENT.md. Nothing is published from here.
 on:
   push:
     tags: [ 'v*' ]
@@ -13,20 +13,12 @@ jobs:
   test:
     uses: ./.github/workflows/test.yml
 
-  draft:
-    name: Draft with the notes
-    needs: test
+  notes:
+    name: Number and notes
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Take the notes from both changelogs
-        run: node tools/release-notes.js "$GITHUB_REF_NAME" > notes.md
-      - name: Create the draft
-        run: gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: node tools/release-notes.js "$GITHUB_REF_NAME"
