@@ -8,7 +8,7 @@
 
 [**下载最新版**](https://github.com/HouV001/ok-mobile/releases/latest) · [更新日志](CHANGELOG.zh-CN.md) · [反馈问题](https://github.com/HouV001/ok-mobile/issues) · [使用说明](docs/usage.md)
 
-国内下载（百度网盘）：[手机端 App v0.6.2（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7) · [手机端 Tailscale v1.106.7（提取码 bpfv）](https://pan.baidu.com/s/1CJlzy-RD8lff5mmKl4VLrg?pwd=bpfv) · [电脑端 Tailscale v1.106.6（提取码 tkp8）](https://pan.baidu.com/s/15QW6enbbnGnqAZD8VDcnXA?pwd=tkp8)
+国内下载（百度网盘）：[手机端 App v0.7.0（提取码 ex1i）](https://pan.baidu.com/s/17ZrPKuv0juQKgvNvP9LmVw?pwd=ex1i) · [手机端 Tailscale v1.106.7（提取码 bpfv）](https://pan.baidu.com/s/1CJlzy-RD8lff5mmKl4VLrg?pwd=bpfv) · [电脑端 Tailscale v1.106.6（提取码 tkp8）](https://pan.baidu.com/s/15QW6enbbnGnqAZD8VDcnXA?pwd=tkp8)
 
 **简体中文** | [English](README_en.md)
 
@@ -73,7 +73,7 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 
 1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
 2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址、网址和配对码。
-3. **安卓手机**：装上 App。从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)。
+3. **安卓手机**：装上 App。从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 ex1i）](https://pan.baidu.com/s/17ZrPKuv0juQKgvNvP9LmVw?pwd=ex1i)。
    打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
 4. **不装 App**：用浏览器打开电脑上显示的网址，填上配对码。iPhone、平板和别的电脑都可以，每个浏览器只要填一次。
 
