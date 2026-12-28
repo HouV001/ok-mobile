@@ -8,7 +8,7 @@
 
 [**下载最新版**](https://github.com/HouV001/ok-mobile/releases/latest) · [更新日志](CHANGELOG.zh-CN.md) · [反馈问题](https://github.com/HouV001/ok-mobile/issues) · [使用说明](docs/usage.md)
 
-国内下载：[百度网盘（v0.6.2，提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)
+国内下载（百度网盘）：[手机端 App v0.6.2（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7) · [手机端 Tailscale v1.106.7（提取码 bpfv）](https://pan.baidu.com/s/1CJlzy-RD8lff5mmKl4VLrg?pwd=bpfv) · [电脑端 Tailscale v1.106.6（提取码 tkp8）](https://pan.baidu.com/s/15QW6enbbnGnqAZD8VDcnXA?pwd=tkp8)
 
 **简体中文** | [English](README_en.md)
 
@@ -79,8 +79,8 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 
 [Tailscale](https://tailscale.com/) 把你的手机和电脑连成一个只有你能用的私人网络。在外面也能连上家里的电脑，不用公网 IP，也不用设置路由器。个人非商业使用免费。
 
-1. **电脑**：从[官方下载页](https://tailscale.com/download/windows)下载并安装。右键点任务栏右下角的 Tailscale 图标，选「Log in」，在浏览器里登录。
-2. **手机**：从[官方下载页](https://tailscale.com/download/android)安装；没有 Google Play 时，下载[官方 APK](https://pkgs.tailscale.com/stable/#android)。打开后点「Get Started」，同意添加 VPN，再登录和电脑**同一个帐号**。
+1. **电脑**：从[官方下载页](https://tailscale.com/download/windows)下载并安装，国内也可以用[百度网盘（v1.106.6，提取码 tkp8）](https://pan.baidu.com/s/15QW6enbbnGnqAZD8VDcnXA?pwd=tkp8)。右键点任务栏右下角的 Tailscale 图标，选「Log in」，在浏览器里登录。
+2. **手机**：从[官方下载页](https://tailscale.com/download/android)安装；没有 Google Play 时，下载[官方 APK](https://pkgs.tailscale.com/stable/#android)，国内也可以用[百度网盘（v1.106.7，提取码 bpfv）](https://pan.baidu.com/s/1CJlzy-RD8lff5mmKl4VLrg?pwd=bpfv)。打开后点「Get Started」，同意添加 VPN，再登录和电脑**同一个帐号**。
 3. **看看连上没有**：手机上 Tailscale 的设备列表里有这台电脑，就连上了。它的地址以 `100.` 开头，也就是 OK-Manager「手机连接」里显示的那个。
 4. 以后两边都让 Tailscale 开着就行。
 
