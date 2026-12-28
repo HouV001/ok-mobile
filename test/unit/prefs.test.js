@@ -19,7 +19,7 @@ test('a choice shows at once, and is taken back when the phone does not allow it
   prefs.notify = false;
   const asked = app({ ok: false, why: 'denied' }), saving = setPref('notify', true);
   assert.equal(prefs.notify, true);
-  assert.match(await saving, /没有允许 ok-mobile 发通知/);
+  assert.match(await saving, /没有允许 OK-Mobile 发通知/);
   assert.equal(prefs.notify, false);
   assert.deepEqual(asked, [['/pc/set', { notify: true }]]);
   app({ ok: true });

@@ -2,6 +2,10 @@
 
 Every version has a section `## vX.Y.Z (YYYY-MM-DD)`. It becomes part of the notes of its GitHub release.
 
+## v0.6.2 (2026-12-28)
+- It has a proper name now: OK-Mobile, in Chinese OK脚本手机助理. The phone shows it as OK-Mobile.
+- Only the name has changed. Install it over v0.6.1; pairing and settings stay.
+
 ## v0.6.1 (2026-12-28)
 The first public version. The PC needs [the fork of OK-Manager with “Phone access”](https://github.com/HouV001/ok-manager), which has to be built from source for now. Without a PC the app can show its demo.
 - Works with every project of OK-Manager, and can install and update them from the phone.

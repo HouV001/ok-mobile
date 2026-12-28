@@ -57,7 +57,7 @@
  * @property {{ name: string, problem?: string | null, note?: string | null, version?: string, app?: string, language?: string,
  *   languages?: Choice[] }} pc                               problem: why nothing can run right now. note: something to know,
  *                                                            though projects can be started. version: of OK-Manager.
- *                                                            app: the version of ok-mobile this PC has for download.
+ *                                                            app: the version of OK-Mobile this PC has for download.
  * @property {Queue} queue
  * @property {Project[]} projects                             In the PC's list order.
  * @property {Game[]} games                                   The featured ones first. A project whose game the PC does not know,

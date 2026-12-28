@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersion
-        manifestPlaceholders["appName"] = "ok-mobile"
+        manifestPlaceholders["appName"] = "OK-Mobile"
     }
 
     // The key is never kept in this folder. tools/apk.js says where it is, see docs/DEVELOPMENT.md.
@@ -39,7 +39,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            manifestPlaceholders["appName"] = "ok-mobile 开发版"
+            manifestPlaceholders["appName"] = "OK-Mobile 开发版"
         }
         // For phones. Without the key it stays unsigned, and no phone takes it.
         release {

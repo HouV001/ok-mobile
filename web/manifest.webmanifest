@@ -1,6 +1,6 @@
 {
-  "name": "ok-mobile",
-  "short_name": "ok-mobile",
+  "name": "OK脚本手机助理（OK-Mobile）",
+  "short_name": "OK-Mobile",
   "description": "用手机控制电脑上的游戏任务：启动、停止、关闭游戏、安排计划。",
   "lang": "zh-CN",
   "start_url": "./",

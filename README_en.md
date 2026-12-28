@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/images/cover.png" width="820" alt="The pages of ok-mobile: run, games, plans and history">
+<img src="docs/images/cover.png" width="820" alt="The pages of OK-Mobile: run, games, plans and history">
 
-# ok-mobile
+# OK-Mobile
 
 **Your PC's daily game tasks from your phone: start them, watch them, close games and make plans.**
 
@@ -12,7 +12,7 @@
 
 </div>
 
-ok-mobile is a phone app for [OK-Manager](https://github.com/ok-oldking/ok-manager). It is maintained by an individual and is not an official part of OK-Manager. The scripts run on the PC; the phone shows them and lets you control them.
+OK-Mobile is a phone app for [OK-Manager](https://github.com/ok-oldking/ok-manager). It is maintained by an individual and is not an official part of OK-Manager. The scripts run on the PC; the phone shows them and lets you control them.
 
 ## What it does
 
@@ -21,7 +21,7 @@ ok-mobile is a phone app for [OK-Manager](https://github.com/ok-oldking/ok-manag
 - **Close games**: see which games are open and close one or all of them. Stopping a task leaves its game open for you.
 - **Make plans on the phone**: every plan has its own times, weekdays and tasks. Tasks of the same game run one after the other without restarting it.
 - **Be told when a plan starts and ends**, even when the app is not open. No push service is involved. Many phones need some switches turned on for that; the app leads you there.
-- **Several PCs, three languages** (简体中文, 繁體中文, English), light and dark.
+- **Several PCs**: one phone can control several of them, and switches with one tap. Light and dark.
 
 ## Supported games
 
@@ -80,7 +80,7 @@ Good to know:
 
 - Android runs only one VPN at a time. Turning on another one disconnects Tailscale.
 - A sign-in expires after 180 days by default, and nothing connects until you sign in again. To avoid that, open the menu on the right of the PC in the [admin console](https://login.tailscale.com/admin/machines) and choose "Disable key expiry".
-- Some phones stop Tailscale in the background, and notifications come late. Let it run in the background, as you do for ok-mobile.
+- Some phones stop Tailscale in the background, and notifications come late. Let it run in the background, as you do for OK-Mobile.
 
 Official guides: [Windows](https://tailscale.com/docs/install/windows) · [Android](https://tailscale.com/docs/install/android)
 

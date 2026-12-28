@@ -1,18 +1,20 @@
 <div align="center">
 
-<img src="docs/images/cover.png" width="820" alt="ok-mobile 的运行、游戏、计划和记录页面">
+<img src="docs/images/cover.png" width="820" alt="OK-Mobile 的运行、游戏、计划和记录页面">
 
-# ok-mobile
+# OK脚本手机助理（OK-Mobile）
 
 **用手机控制电脑上的游戏日常：开始、看进度、关游戏、安排计划。**
 
 [**下载最新版**](https://github.com/HouV001/ok-mobile/releases/latest) · [更新日志](CHANGELOG.zh-CN.md) · [反馈问题](https://github.com/HouV001/ok-mobile/issues) · [使用说明](docs/usage.md)
 
+国内下载：[百度网盘（提取码 eh2k）](https://pan.baidu.com/s/1tYRTEdLT4vM1mKbQ4i3O9w?pwd=eh2k)
+
 **简体中文** | [English](README_en.md)
 
 </div>
 
-ok-mobile 是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-manager) 的手机端，由个人维护，不是 OK-Manager 的官方项目。脚本都在电脑上运行，手机只负责看和点。
+OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-manager) 的手机端，由个人维护，不是 OK-Manager 的官方项目。脚本都在电脑上运行，手机只负责看和点。
 
 ## 它能帮你做什么
 
@@ -21,7 +23,7 @@ ok-mobile 是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-
 - **游戏随时能关**：看哪些游戏开着，单独关或全部关。只停任务时，游戏留着给你接着玩。
 - **在手机上安排计划**：每个计划有自己的时间、星期和任务。同一个游戏的几个任务连着跑，中间不重启游戏。
 - **开始和跑完都通知**：App 没打开也会提醒，不经过任何推送服务。很多手机要先打开几个开关，App 会带你去。
-- **几台电脑、三种语言**：一部手机可以管几台电脑；简体中文、繁體中文、English；浅色和深色。
+- **几台电脑都能管**：一部手机可以连几台电脑，随时切换。界面有浅色和深色。
 
 ## 支持的游戏
 
@@ -68,7 +70,7 @@ ok-mobile 是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-
 
 1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
 2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
-3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载。
+3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 eh2k）](https://pan.baidu.com/s/1tYRTEdLT4vM1mKbQ4i3O9w?pwd=eh2k)。
 4. **配对**：打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
 
 详细步骤见[安装和配对](docs/getting-started.md)。
@@ -86,7 +88,7 @@ ok-mobile 是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-
 
 - 安卓同一时间只能开一个 VPN。打开别的代理软件时，Tailscale 会断开。
 - 登录默认 180 天过期，过期就连不上，重新登录一次就好。不想过期的话，在[管理页面](https://login.tailscale.com/admin/machines)打开那台电脑右边的菜单，选「Disable key expiry」。
-- 有的手机会在后台停掉 Tailscale，通知就会晚到。请和 ok-mobile 一样允许它在后台运行，见[常见问题](docs/faq.md#通知)。
+- 有的手机会在后台停掉 Tailscale，通知就会晚到。请和 OK-Mobile 一样允许它在后台运行，见[常见问题](docs/faq.md#通知)。
 
 官方说明（英文）：[Windows](https://tailscale.com/docs/install/windows) · [安卓](https://tailscale.com/docs/install/android)
 

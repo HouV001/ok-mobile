@@ -28,6 +28,6 @@
     <string name="trying_again">正在重試，連上以後繼續看著。</string>
     <string name="try_title">通知會這樣彈出來</string>
     <string name="try_text">看到它彈出來，就沒問題了。</string>
-    <string name="old_webview">這支手機的系統網頁元件太舊了（版本 %1$d），ok-mobile 打不開。\n\n請在應用程式商店更新「Android System WebView」，或者更新手機系統，然後再試一次。</string>
-    <string name="no_webview">這支手機沒有系統網頁元件，ok-mobile 打不開。\n\n請在應用程式商店安裝「Android System WebView」，然後再試一次。</string>
+    <string name="old_webview">這支手機的系統網頁元件太舊了（版本 %1$d），OK-Mobile 打不開。\n\n請在應用程式商店更新「Android System WebView」，或者更新手機系統，然後再試一次。</string>
+    <string name="no_webview">這支手機沒有系統網頁元件，OK-Mobile 打不開。\n\n請在應用程式商店安裝「Android System WebView」，然後再試一次。</string>
 </resources>

@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-ok-mobile is the phone app for OK-Manager: a web page without a framework in `web/`, inside a thin Android shell in `android/`. Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the structure, and [docs/PROTOCOL.md](docs/PROTOCOL.md) before touching anything between phone and PC.
+OK-Mobile is the phone app for OK-Manager: a web page without a framework in `web/`, inside a thin Android shell in `android/`. Read [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the structure, and [docs/PROTOCOL.md](docs/PROTOCOL.md) before touching anything between phone and PC.
 
 ## Always
 

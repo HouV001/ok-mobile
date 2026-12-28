@@ -20,7 +20,7 @@ const when = (at, now) => `${dayName(dayOf(local(at)), dayOf(local(now)))} ${hou
  */
 export function popView({ shown, pops, quiet, maker }, tried) {
   const again = button('try', t`再试一次`), open = button('pop', t`去打开`, true);
-  if (!shown) return { tone: 'bad', text: t`手机不让 ok-mobile 发通知。请先允许它发通知。`, buttons: [open] };
+  if (!shown) return { tone: 'bad', text: t`手机不让 OK-Mobile 发通知。请先允许它发通知。`, buttons: [open] };
   if (tried === 'sent') return { tone: 'plain', text: t`刚发了一条。看到它从屏幕上方弹出来了吗？`, buttons: [button('unseen', t`没有弹出来`), button('seen', t`弹出来了`, true)] };
   if (tried === 'seen') return { tone: 'good', text: t`能弹出来，没有问题。`, buttons: [again] };
   if (tried === 'opened') return { tone: 'plain', text: t`打开「悬浮通知」以后，再发一条试试。`, buttons: [button('pop', t`去打开`), button('try', t`再试一次`, true)] };
@@ -42,7 +42,7 @@ export function stayView({ stays, maker, held }, now) {
   const steps = [{ act: 'stay', label: t`允许后台运行`, hint: stays ? '' : t`在弹出的窗口里点「允许」`, state: stays ? t`已允许` : '' }];
   if (own) steps.push(
     { act: 'battery', label: vivo ? t`后台耗电管理` : t`电池里的后台限制`, state: '',
-      hint: vivo ? t`进去后点「后台耗电管理」，把 ok-mobile 改成「允许后台高耗电」。Tailscale 也这样改` : t`找到 ok-mobile，改成不限制。Tailscale 也这样改` },
+      hint: vivo ? t`进去后点「后台耗电管理」，把 OK-Mobile 改成「允许后台高耗电」。Tailscale 也这样改` : t`找到 OK-Mobile，改成不限制。Tailscale 也这样改` },
     { act: 'start', label: t`自启动`, state: '', hint: t`进去后点「权限」，打开「自启动」。这样计划到点时才叫得醒它` }
   );
   return {

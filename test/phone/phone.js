@@ -15,7 +15,7 @@ const JDK = local.androidTools ? join(local.androidTools, 'jdk') : process.env.J
 const IMAGE = 'system-images/android-36/default/x86_64';
 
 /** What the app says when the phone has stopped it, and something was told late or not at all. */
-export const STOPPED = '手机让 ok-mobile 停下来了';
+export const STOPPED = '手机让 OK-Mobile 停下来了';
 
 // The app for trying things out; APK=dist/ok-mobile.apk tests the one for phones.
 const APK = join(ROOT, process.env.APK ?? 'dist/ok-mobile-dev.apk');

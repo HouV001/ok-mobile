@@ -28,8 +28,8 @@
     <string name="trying_again">正在重试，连上以后继续看着。</string>
     <string name="try_title">通知会这样弹出来</string>
     <string name="try_text">看到它弹出来，就没问题了。</string>
-    <string name="old_webview">这台手机的系统网页组件太旧了（版本 %1$d），ok-mobile 打不开。\n\n请在应用商店更新「Android System WebView」，或者更新手机系统，然后再试一次。</string>
-    <string name="no_webview">这台手机没有系统网页组件，ok-mobile 打不开。\n\n请在应用商店安装「Android System WebView」，然后再试一次。</string>
+    <string name="old_webview">这台手机的系统网页组件太旧了（版本 %1$d），OK-Mobile 打不开。\n\n请在应用商店更新「Android System WebView」，或者更新手机系统，然后再试一次。</string>
+    <string name="no_webview">这台手机没有系统网页组件，OK-Mobile 打不开。\n\n请在应用商店安装「Android System WebView」，然后再试一次。</string>
 
     <color name="field">#1F4FD6</color>
     <color name="accent">#1F4FD6</color>

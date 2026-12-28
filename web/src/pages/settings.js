@@ -72,7 +72,7 @@ $('setup-pc-language').onclick = () => void choose({
 });
 
 $('setup-version').onclick = () => ask({
-  title: t`更新 ok-mobile？`, text: t`会用浏览器打开电脑上的下载页面。下载后直接安装，配对和设置都会保留。`, button: t`去下载`, keep: t`先不`, harmless: true,
+  title: t`更新 OK-Mobile？`, text: t`会用浏览器打开电脑上的下载页面。下载后直接安装，配对和设置都会保留。`, button: t`去下载`, keep: t`先不`, harmless: true,
   act: () => void askApp('open', { pc: link.id }).then(reply => { if (!reply.ok) toast(reply.error); }, () => {})
 });
 // Whoever uses the program over a network has a right to its source code; the licence asks for a way there.

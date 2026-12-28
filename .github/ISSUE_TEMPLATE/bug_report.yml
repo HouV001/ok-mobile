@@ -1,5 +1,5 @@
 name: 问题反馈 / Bug report
-description: 报告 ok-mobile 的错误。Report a problem with ok-mobile.
+description: 报告 OK-Mobile 的错误。Report a problem with OK-Mobile.
 labels: ["bug"]
 body:
   - type: markdown
@@ -16,9 +16,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: ok-mobile 版本 / Version
+      label: OK-Mobile 版本 / Version
       description: 在 App 的「设置」页最下面。At the bottom of the Settings page of the app.
-      placeholder: 0.6.1
+      placeholder: 0.6.2
     validations:
       required: true
 

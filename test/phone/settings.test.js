@@ -93,7 +93,7 @@ test('a new version, the help and the source code are in the settings', async ()
   await phone.tap('源代码', 1500);
   await opened('https://github.com/');
   phone.launch(); // Back to the page as it was left.
-  await phone.tap('ok-mobile 版本', 800);
+  await phone.tap('OK-Mobile 版本', 800);
   await phone.tap('去下载', 1500);
   await opened(`http://${PC_ADDRESS}:5181/`);
 });

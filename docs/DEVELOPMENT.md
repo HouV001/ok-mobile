@@ -2,7 +2,7 @@
 
 面向想要参与开发或自行编译的人。使用方法请看 [README](../README.md)。
 
-ok-mobile 是一个网页界面加一层安卓外壳。界面只用浏览器自带的功能，不依赖任何框架，也不需要打包。
+OK-Mobile 是一个网页界面加一层安卓外壳。界面只用浏览器自带的功能，不依赖任何框架，也不需要打包。
 
 ## 开发、测试、发布分开
 
@@ -10,7 +10,7 @@ ok-mobile 是一个网页界面加一层安卓外壳。界面只用浏览器自�
 |---|---|---|---|
 | 做什么 | 改界面和 App，马上看到效果 | 每次改完自动检查 | 做出给手机安装的正式版 |
 | 命令 | `npm start`、`npm run apk:dev` | `npm test`、`npm run test:browser`、`npm run test:phone` | 推送标签 `vX.Y.Z` |
-| 用哪个 App | 「ok-mobile 开发版」，灰色图标 | 临时的测试手机，用完就删 | 「ok-mobile」，蓝色图标 |
+| 用哪个 App | 「OK-Mobile 开发版」，灰色图标 | 临时的测试手机，用完就删 | 「OK-Mobile」，蓝色图标 |
 | 签名 | 本机自动生成的测试签名 | 同左 | 正式签名，只在维护者手里 |
 | 连哪台电脑 | 模拟电脑 | 模拟电脑 | 真实的 OK-Manager |
 
@@ -112,6 +112,7 @@ App 不用改就能使用新项目，只差图标和说明：
 | `npm run test:phone` | 安卓 SDK、模拟器 | 通知、计划到点唤醒、深度休眠、被手机冻结或停掉、配对、连不上电脑 |
 
 - 加上环境变量 `SHOTS=1`，后两种会把截图存到各自的 `shots` 文件夹。
+- 演示里的时间从现在算起。加上环境变量 `TZ`，例如 `TZ=America/New_York`，可以在一天里的别的时间跑网页测试。
 - 提交代码后，GitHub 会自动运行前两种，并构建开发版。
 
 ### 手机测试
@@ -137,8 +138,15 @@ npm run test:phone
 1. 改 `package.json` 里的 `version`。安卓的版本号由它算出来，不用另外改。
 2. 在 `CHANGELOG.zh-CN.md` 和 `CHANGELOG.md` 顶部写上这一版，格式是 `## vX.Y.Z (YYYY-MM-DD)`。
 3. 运行三种测试，再运行 `npm run apk:release`。它在这台电脑上签名，结果是 `dist/ok-mobile.apk`。
-4. 提交，打标签 `vX.Y.Z` 并推送。GitHub Actions 会再测一遍，用更新日志建一个**草稿** Release。标签、版本号和更新日志对不上时会停下。
-5. 把 `dist/ok-mobile.apk` 传到草稿，看一遍再发布。文件名不要改，下载链接靠它。
+4. 提交，打标签 `vX.Y.Z` 并推送。GitHub Actions 会再测一遍，标签、版本号和更新日志对不上时会失败。
+5. 通过以后，用自己的 GitHub 帐号发布。文件名不要改，下载链接靠它：
+
+   ```powershell
+   node tools/release-notes.js vX.Y.Z dist/notes.md
+   gh release create vX.Y.Z dist/ok-mobile.apk --verify-tag --title vX.Y.Z --notes-file dist/notes.md
+   ```
+
+6. 把同一个安装包传到百度网盘，链接变了的话，改 `README.md` 和 `docs/getting-started.md`。
 
 第一次发布前，还要在 GitHub 的仓库设置里打开 Private vulnerability reporting，让别人能私下报告安全漏洞。
 

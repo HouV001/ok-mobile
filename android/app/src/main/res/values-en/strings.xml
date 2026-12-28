@@ -28,6 +28,6 @@
     <string name="trying_again">Trying again. The watch goes on as soon as it answers.</string>
     <string name="try_title">Notifications look like this</string>
     <string name="try_text">If you saw it pop up, all is well.</string>
-    <string name="old_webview">The web component of this phone is too old for ok-mobile (version %1$d).\n\nPlease update “Android System WebView” in your app store, or update the phone, and try again.</string>
-    <string name="no_webview">This phone has no web component, so ok-mobile cannot open.\n\nPlease install “Android System WebView” from your app store and try again.</string>
+    <string name="old_webview">The web component of this phone is too old for OK-Mobile (version %1$d).\n\nPlease update “Android System WebView” in your app store, or update the phone, and try again.</string>
+    <string name="no_webview">This phone has no web component, so OK-Mobile cannot open.\n\nPlease install “Android System WebView” from your app store and try again.</string>
 </resources>
