@@ -1,0 +1,53 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # Before a release, too.
+
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  page:
+    name: Unit and browser tests
+    # Windows, because its Chinese fonts are the ones the layout was made with.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run test:browser
+        env:
+          SHOTS: '1'
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: test/browser/shots/
+
+  android:
+    name: Build the Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm run apk:dev
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ok-mobile-dev
+          path: dist/ok-mobile-dev.apk

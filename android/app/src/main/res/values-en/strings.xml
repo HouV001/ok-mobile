@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_now">Running</string>
+    <string name="channel_results">Results</string>
+    <string name="channel_starts">Plans starting</string>
+    <string name="plan_begun">The plan “%1$s” has started</string>
+    <string name="plan_due">The plan “%1$s” is due</string>
+    <string name="plan_due_text">Waiting for the PC to start it</string>
+    <string name="no_answer">%1$s cannot be reached</string>
+    <string name="plan_missed_text">The plan “%1$s” is due, but the PC cannot be reached right now, so it is not known whether it has started.</string>
+    <string name="task_of">%1$s: %2$s</string>
+    <string name="watching">Watching %1$s</string>
+    <string name="running_one">Running %1$s</string>
+    <string name="running_many">%1$d projects are running</string>
+    <string name="progress">%1$d of %2$d done</string>
+    <string name="one_done">%1$s is done</string>
+    <string name="one_failed">%1$s failed</string>
+    <string name="one_stopped">%1$s was stopped</string>
+    <string name="the_queue">The queue</string>
+    <string name="the_plan">The plan “%1$s”</string>
+    <string name="run_done">%1$s is done</string>
+    <string name="all_good">All of them went well (%1$d).</string>
+    <string name="run_failed">%1$s is done, %2$d failed</string>
+    <string name="run_stopped">%1$s was stopped</string>
+    <string name="reason">%1$s: %2$s</string>
+    <string name="lost">%1$s cannot be reached any more</string>
+    <string name="lost_text">Something was still running. Once you are connected again, the result is under History.</string>
+    <string name="trying_again">Trying again. The watch goes on as soon as it answers.</string>
+    <string name="try_title">Notifications look like this</string>
+    <string name="try_text">If you saw it pop up, all is well.</string>
+    <string name="old_webview">The web component of this phone is too old for ok-mobile (version %1$d).\n\nPlease update “Android System WebView” in your app store, or update the phone, and try again.</string>
+    <string name="no_webview">This phone has no web component, so ok-mobile cannot open.\n\nPlease install “Android System WebView” from your app store and try again.</string>
+</resources>

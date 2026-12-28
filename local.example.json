@@ -1,0 +1,9 @@
+{
+  "//": "把这个文件复制成 local.json，改成这台电脑上的位置。local.json 不会提交。",
+  "androidTools": "C:/path/to/android-tools",
+  "key": {
+    "file": "C:/path/to/ok-mobile.keystore",
+    "alias": "ok-mobile",
+    "passwordFile": "C:/path/to/ok-mobile.password.txt"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="field">#10214F</color>
+    <color name="accent">#8FADFF</color>
+    <bool name="light">false</bool>
+    <style name="Base" parent="android:Theme.Material.NoActionBar" />
+</resources>

@@ -1,0 +1,87 @@
+<div align="center">
+
+<img src="docs/images/cover.png" width="820" alt="The pages of ok-mobile: run, games, plans and history">
+
+# ok-mobile
+
+**Your PC's daily game tasks from your phone: start them, watch them, close games and make plans.**
+
+[**Download**](https://github.com/HouV001/ok-mobile/releases/latest) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/HouV001/ok-mobile/issues)
+
+[简体中文](README.md) | **English**
+
+</div>
+
+ok-mobile is a phone app for [OK-Manager](https://github.com/ok-oldking/ok-manager). It is maintained by an individual and is not an official part of OK-Manager. The scripts run on the PC; the phone shows them and lets you control them.
+
+## What it does
+
+- **Start your dailies from anywhere**: pick the queue or a plan and tap once, or run a single task.
+- **See how it goes**: progress, pictures of the game, reasons for failures, and the last 7 days.
+- **Close games**: see which games are open and close one or all of them. Stopping a task leaves its game open for you.
+- **Make plans on the phone**: every plan has its own times, weekdays and tasks. Tasks of the same game run one after the other without restarting it.
+- **Be told when a plan starts and ends**, even when the app is not open. No push service is involved. Many phones need some switches turned on for that; the app leads you there.
+- **Several PCs, three languages** (简体中文, 繁體中文, English), light and dark.
+
+## Supported games
+
+The same projects as in OK-Manager. Tap "Add another project" on the Games page, and the PC downloads and installs it.
+
+| | Game | Project | | Game | Project |
+|:-:|---|---|:-:|---|---|
+| <img src="web/icons/projects/okww.webp" width="40" alt=""> | Wuthering Waves | [OK-WW](https://github.com/ok-oldking/ok-wuthering-waves) | <img src="web/icons/projects/bettergi.webp" width="40" alt=""> | Genshin Impact | [BetterGI](https://github.com/babalae/better-genshin-impact) |
+| <img src="web/icons/projects/m7a.webp" width="40" alt=""> | Honkai: Star Rail | [March7thAssistant](https://github.com/moesnow/March7thAssistant) | <img src="web/icons/projects/zzz-od.webp" width="40" alt=""> | Zenless Zone Zero | [ZenlessZoneZero-OneDragon](https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon) |
+| <img src="web/icons/projects/maa.webp" width="40" alt=""> | Arknights | [MAA](https://github.com/MaaAssistantArknights/MaaAssistantArknights) | <img src="web/icons/projects/m9a.webp" width="40" alt=""> | Reverse: 1999 | [M9A](https://github.com/MAA1999/M9A) |
+| <img src="web/icons/projects/nkas.webp" width="40" alt=""> | GODDESS OF VICTORY: NIKKE | [NKAS](https://github.com/megumiss/NIKKEAutoScript) | <img src="web/icons/projects/aalc.webp" width="40" alt=""> | Limbus Company | [AALC](https://github.com/KIYI671/AhabAssistantLimbusCompany) |
+| <img src="web/icons/projects/baah.webp" width="40" alt=""> | Blue Archive | [BAAH](https://github.com/sanmusen214/BAAH) | <img src="web/icons/projects/alas.webp" width="40" alt=""> | Azur Lane | [ALAS](https://github.com/LmeSzinc/AzurLaneAutoScript) |
+| <img src="web/icons/projects/ok-end-field.webp" width="40" alt=""> | Arknights: Endfield | [OK-EndField](https://github.com/AliceJump/ok-end-field) | <img src="web/icons/projects/maaend.webp" width="40" alt=""> | Arknights: Endfield | [MaaEnd](https://maaend.com/) |
+| <img src="web/icons/projects/ok-nte.webp" width="40" alt=""> | Neverness to Everness | [OK-NTE](https://github.com/BnanZ0/ok-nte) | <img src="web/icons/projects/ok-duet-night-abyss.webp" width="40" alt=""> | Duet Night Abyss | [OK-DNA](https://github.com/BnanZ0/ok-duet-night-abyss) |
+| <img src="web/icons/projects/ok-gf2.webp" width="40" alt=""> | Girls' Frontline 2: Exilium | [OK-GF2](https://github.com/ok-oldking/ok-gf2) | <img src="web/icons/projects/ok-ap.webp" width="40" alt=""> | Azur Promilia | [OK-AP](https://github.com/longer-sausage/ok-ap) |
+| <img src="web/icons/projects/azurpilot.webp" width="40" alt=""> | Azur Lane | [AzurPilot](https://github.com/wess09/AzurPilot) | <img src="web/icons/projects/maanikki.webp" width="40" alt=""> | Infinity Nikki | [MaaNikki](https://maanikki.cn/) |
+| <img src="web/icons/projects/ok-bd2.webp" width="40" alt=""> | BrownDust II | [OK-BD2](https://github.com/GodRaymond233/ok-bd2) | <img src="web/icons/projects/ok-kes.webp" width="40" alt=""> | Chaos Zero Nightmare | [OK-KES](https://github.com/baoxin1100/ok-kes) |
+| <img src="web/icons/projects/ok-star-resonance.webp" width="40" alt=""> | Star Resonance | [OK-Star-Resonance](https://github.com/Sanheiii/ok-star-resonance) | <img src="web/icons/projects/ok-onmyoji.webp" width="40" alt=""> | Onmyoji | [OK-Onmyoji](https://github.com/YunLiuZ/ok-Onmyoji) |
+| <img src="web/icons/projects/whimbox.webp" width="40" alt=""> | Infinity Nikki | [Whimbox](https://nikkigallery.vip/whimbox/) | <img src="web/icons/projects/maa-punish.webp" width="40" alt=""> | Punishing: Gray Raven | [MAA_Punish](https://github.com/overflow65537/MAA_Punish) |
+| <img src="web/icons/projects/maapetit.webp" width="40" alt=""> | Petit Planet | [MaaPetit](https://github.com/architect9331/MaaPetit) | <img src="web/icons/projects/maafgo.webp" width="40" alt=""> | Fate/Grand Order | [MaaFgo](https://github.com/xlxyvergil/MaaFgo) |
+| <img src="web/icons/projects/maa-bbb.webp" width="40" alt=""> | Honkai Impact 3rd | [Maa_bbb](https://github.com/miaojiuqing/Maa_bbb) | <img src="web/icons/projects/mra.webp" width="40" alt=""> | Warship Girls R | [MRA](https://github.com/Saratoga-Official/MRA) |
+| <img src="web/icons/projects/maa-auto-naruto.webp" width="40" alt=""> | Naruto Mobile | [MaaAutoNaruto](https://github.com/duorua/narutomobile) | <img src="web/icons/projects/ok-sp.webp" width="40" alt=""> | Silver Palace | [ok-sp (Els00Qan)](https://github.com/Els00Qan/ok-sp) |
+| <img src="web/icons/projects/ok-sp-xicheng-z.webp" width="40" alt=""> | Silver Palace | [ok-sp (Xicheng-Z)](https://github.com/Xicheng-Z/ok-sp) | <img src="web/icons/projects/ok-spa.webp" width="40" alt=""> | Silver Palace | [ok-spa (yiboTvT)](https://github.com/yiboTvT/ok-spa) |
+| ➕ | Any game | [Custom script](https://github.com/ok-oldking/ok-manager/blob/main/docs/en/getting-started.md#add-a-custom-script) |  | |  |
+
+| On the phone you can | For which projects |
+|---|---|
+| Install, update, start and stop them, see progress and history, put them in the queue and in plans | All |
+| Choose the task to run | The OK series, BetterGI and March7thAssistant. For MaaEnd, M9A, MaaNikki, MaaPetit, MaaFgo, MRA and MaaAutoNaruto, the instances saved on the PC |
+| Change the settings of tasks | The OK series and BetterGI |
+| See whether the game is open, and close it | Games that run on the PC itself, not in an emulator or in the cloud |
+
+Many projects have to be set up once in their own window on the PC. Emulators are chosen on the PC as well. Custom scripts are added on the PC; after that the phone can start and stop them and put them in the queue and in plans.
+
+## Install
+
+You need a phone with Android 8.0 or newer, a Windows PC with an OK-Manager that has "Phone access", and Tailscale on both with the same account.
+
+> The official OK-Manager does not have "Phone access" yet. Please use [the fork that has it](https://github.com/HouV001/ok-manager), which has to be [built from source](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#自己编译) for now. Without a PC the app can show its demo with a simulated one: tap "See the demo first".
+
+1. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows an address and a code for pairing.
+2. **Phone**: open that address in the browser, then download and install the app. It is also on the [download page](https://github.com/HouV001/ok-mobile/releases/latest).
+3. **Pair**: open the app, tap "Connect a PC" and enter the address and the 6 digits. This is needed only once.
+
+The detailed guides are in Chinese for now: [installing](docs/getting-started.md), [using it](docs/usage.md), [questions](docs/faq.md), [development](docs/DEVELOPMENT.md).
+
+## Feedback
+
+Please [open an issue](https://github.com/HouV001/ok-mobile/issues), and hide names, addresses and game accounts first. Problems of a script belong to its own project, and problems of OK-Manager to [OK-Manager](https://github.com/ok-oldking/ok-manager/issues).
+
+## Privacy policy
+
+This program does not collect or upload any personal data or usage statistics. The app only talks to the PCs you have paired yourself, over connections encrypted by Tailscale, and to no other server. The keys stay on the phone and are left out of backups; the PC only keeps their hashes.
+
+## Disclaimer
+
+This software is free and open source, for personal learning and exchange only. It operates OK-Manager and neither reads nor changes any game file or data. The scripts it starts come from their own projects. Using third-party scripts may violate the terms of a game and lead to penalties for your account; that risk is yours.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE)
+
+The app icon is a recoloured version of the icon of [OK-Manager](https://github.com/ok-oldking/ok-manager). The pictures in `web/icons/projects` come from OK-Manager and belong to their projects. Names of games belong to their owners.

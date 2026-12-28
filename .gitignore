@@ -1,0 +1,27 @@
+# What is built
+/dist/
+build/
+.gradle/
+.kotlin/
+node_modules/
+
+# Pictures the tests keep with SHOTS=1
+shots/
+
+# Only for this computer. Keys do not belong into this folder at all, see docs/DEVELOPMENT.md.
+/local.json
+local.properties
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+*.log
+.env*
+
+# Editors
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

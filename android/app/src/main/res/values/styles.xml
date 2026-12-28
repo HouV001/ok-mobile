@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="channel_now">正在运行</string>
+    <string name="channel_results">运行结果</string>
+    <string name="channel_starts">计划开始</string>
+    <string name="plan_begun">计划「%1$s」开始了</string>
+    <string name="plan_due">计划「%1$s」到点了</string>
+    <string name="plan_due_text">正在等电脑开始</string>
+    <string name="no_answer">连不上 %1$s</string>
+    <string name="plan_missed_text">计划「%1$s」到点了，但现在连不上电脑，不知道有没有开始。</string>
+    <string name="task_of">%1$s %2$s</string>
+    <string name="watching">正在看着 %1$s</string>
+    <string name="running_one">正在运行 %1$s</string>
+    <string name="running_many">%1$d 个项目正在运行</string>
+    <string name="progress">已跑完 %1$d 个，共 %2$d 个</string>
+    <string name="one_done">%1$s 已完成</string>
+    <string name="one_failed">%1$s 失败</string>
+    <string name="one_stopped">%1$s 已停止</string>
+    <string name="the_queue">手动队列</string>
+    <string name="the_plan">计划「%1$s」</string>
+    <string name="run_done">%1$s 跑完了</string>
+    <string name="all_good">%1$d 个任务都成功了。</string>
+    <string name="run_failed">%1$s 跑完了，%2$d 个失败</string>
+    <string name="run_stopped">%1$s 已停止</string>
+    <string name="reason">%1$s：%2$s</string>
+    <string name="lost">连不上 %1$s 了</string>
+    <string name="lost_text">离开时还有任务在跑。连上以后，可以在「记录」里看结果。</string>
+    <string name="trying_again">正在重试，连上以后继续看着。</string>
+    <string name="try_title">通知会这样弹出来</string>
+    <string name="try_text">看到它弹出来，就没问题了。</string>
+    <string name="old_webview">这台手机的系统网页组件太旧了（版本 %1$d），ok-mobile 打不开。\n\n请在应用商店更新「Android System WebView」，或者更新手机系统，然后再试一次。</string>
+    <string name="no_webview">这台手机没有系统网页组件，ok-mobile 打不开。\n\n请在应用商店安装「Android System WebView」，然后再试一次。</string>
+
+    <color name="field">#1F4FD6</color>
+    <color name="accent">#1F4FD6</color>
+    <bool name="light">true</bool>
+
+    <!-- The web page follows light or dark from this theme. values-night has the other half. -->
+    <style name="Base" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="App" parent="Base">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/field</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- Every page has a blue top, so the clock on it is always white. -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">shortEdges</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/field</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/tiger</item>
+    </style>
+</resources>

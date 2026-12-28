@@ -1,0 +1,23 @@
+{
+  "name": "ok-mobile",
+  "version": "0.6.1",
+  "description": "用手机控制电脑上的 OK-Manager：启动和停止任务、看进度、关闭游戏、安排计划。",
+  "homepage": "https://github.com/HouV001/ok-mobile",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node tools/preview.js",
+    "pretend-pc": "node tools/pretend-pc.js",
+    "i18n": "node tools/i18n.js",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:browser": "node --test --test-force-exit \"test/browser/*.test.js\"",
+    "test:phone": "node --test --test-force-exit --test-concurrency=3 \"test/phone/*.test.js\"",
+    "apk:dev": "node tools/apk.js dev",
+    "apk:release": "node tools/apk.js release",
+    "screenshots": "node tools/screenshots.js"
+  }
+}

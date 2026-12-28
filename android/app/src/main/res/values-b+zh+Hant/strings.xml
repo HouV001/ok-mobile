@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_now">正在執行</string>
+    <string name="channel_results">執行結果</string>
+    <string name="channel_starts">計畫開始</string>
+    <string name="plan_begun">計畫「%1$s」開始了</string>
+    <string name="plan_due">計畫「%1$s」到點了</string>
+    <string name="plan_due_text">正在等電腦開始</string>
+    <string name="no_answer">連不上 %1$s</string>
+    <string name="plan_missed_text">計畫「%1$s」到點了，但現在連不上電腦，不知道有沒有開始。</string>
+    <string name="task_of">%1$s %2$s</string>
+    <string name="watching">正在看著 %1$s</string>
+    <string name="running_one">正在執行 %1$s</string>
+    <string name="running_many">%1$d 個專案正在執行</string>
+    <string name="progress">已跑完 %1$d 個，共 %2$d 個</string>
+    <string name="one_done">%1$s 已完成</string>
+    <string name="one_failed">%1$s 失敗</string>
+    <string name="one_stopped">%1$s 已停止</string>
+    <string name="the_queue">手動佇列</string>
+    <string name="the_plan">計畫「%1$s」</string>
+    <string name="run_done">%1$s 跑完了</string>
+    <string name="all_good">%1$d 個任務都成功了。</string>
+    <string name="run_failed">%1$s 跑完了，%2$d 個失敗</string>
+    <string name="run_stopped">%1$s 已停止</string>
+    <string name="reason">%1$s：%2$s</string>
+    <string name="lost">連不上 %1$s 了</string>
+    <string name="lost_text">離開時還有任務在跑。連上以後，可以在「記錄」裡看結果。</string>
+    <string name="trying_again">正在重試，連上以後繼續看著。</string>
+    <string name="try_title">通知會這樣彈出來</string>
+    <string name="try_text">看到它彈出來，就沒問題了。</string>
+    <string name="old_webview">這支手機的系統網頁元件太舊了（版本 %1$d），ok-mobile 打不開。\n\n請在應用程式商店更新「Android System WebView」，或者更新手機系統，然後再試一次。</string>
+    <string name="no_webview">這支手機沒有系統網頁元件，ok-mobile 打不開。\n\n請在應用程式商店安裝「Android System WebView」，然後再試一次。</string>
+</resources>
