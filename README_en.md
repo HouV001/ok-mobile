@@ -22,6 +22,7 @@ OK-Mobile is a phone app for [OK-Manager](https://github.com/ok-oldking/ok-manag
 - **Make plans on the phone**: every plan has its own times, weekdays and tasks. Tasks of the same game run one after the other without restarting it.
 - **Be told when a plan starts and ends**, even when the app is not open. No push service is involved. Many phones need some switches turned on for that; the app leads you there.
 - **Several PCs**: one phone can control several of them, and switches with one tap. Light and dark.
+- **Works without the app, too**: on an iPhone, a tablet or another computer, just open the address of the PC in a browser. Once the page is closed, though, it cannot tell you anything.
 
 ## Supported games
 
@@ -58,14 +59,16 @@ Many projects have to be set up once in their own window on the PC. Emulators ar
 
 ## Install
 
-You need a phone with Android 8.0 or newer, a Windows PC with an OK-Manager that has "Phone access", and [Tailscale](https://tailscale.com/download) on both with the same account.
+You need a phone with Android 8.0 or newer for the app, or any other device with a browser, a Windows PC with an OK-Manager that has "Phone access", and [Tailscale](https://tailscale.com/download) on both with the same account.
 
 > The official OK-Manager does not have "Phone access" yet. Please [download the version that has it](https://github.com/HouV001/ok-manager/releases/latest). It is a [fork](https://github.com/HouV001/ok-manager) and is not signed, so Windows may warn you before it runs. Without a PC the app can show its demo with a simulated one: tap "See the demo first".
 
+**Versions**: the phone app is at v0.7.0 and needs v0.1.66-phone.1 or newer on the PC; for the page in a browser it takes v0.1.66-phone.3 or newer. The two count their versions separately, and both stand in the names of the files. The first half of the PC's is the official version it is based on. Under Settings, the app shows which ones you have.
+
 1. **Tailscale**: install it on both and sign in with the same account. If you have never used it, see [below](#how-to-use-tailscale).
-2. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows an address and a code for pairing.
-3. **Phone**: open that address in the browser, then download and install the app. It is also on the [download page](https://github.com/HouV001/ok-mobile/releases/latest).
-4. **Pair**: open the app, tap "Connect a PC" and enter the address and the 6 digits. This is needed only once.
+2. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows the address of the PC, a web address and a code for pairing.
+3. **Android phone**: install the app from the [download page](https://github.com/HouV001/ok-mobile/releases/latest). Open it, tap "Connect a PC" and enter the address and the 6 digits. This is needed only once.
+4. **Without the app**: open the web address in the browser of an iPhone, a tablet or another computer, and enter the 6 digits. Every browser needs them only once.
 
 ### How to use Tailscale
 

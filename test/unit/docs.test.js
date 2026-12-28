@@ -16,6 +16,16 @@ test('both READMEs list every project of OK-Manager, in the same order', () => {
   assert.deepEqual(listed('README_en.md'), zh);
 });
 
+test('both READMEs name the current version of the app, and the PC version it needs', () => {
+  const { version } = JSON.parse(read('package.json')), needs = [];
+  for (const [name, label] of [['README.md', '版本'], ['README_en.md', 'Versions']]) {
+    const [, app, pc] = new RegExp(`^\\*\\*${label}\\*\\*.*? v([\\d.]+\\d).*? v([\\d.]+-phone\\.\\d+)`, 'm').exec(read(name)) ?? [];
+    assert.equal(app, version, name);
+    needs.push(pc);
+  }
+  assert.equal(needs[0], needs[1]);
+});
+
 /** The name GitHub gives to a heading. */
 const anchor = heading => heading.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replaceAll(' ', '-');
 const anchors = name => [...read(name).matchAll(/^#+ (.+)$/gm)].map(([, heading]) => anchor(heading));

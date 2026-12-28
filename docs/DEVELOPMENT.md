@@ -32,7 +32,7 @@ ok-mobile
 │       ├── parts/       小部件：弹层、选时间的滚轮、画面、拖动排序
 │       ├── logic/       把电脑的状态变成界面文字，不碰页面，可以单独测试
 │       ├── core/        状态和操作、App 自己的设置、语言、更新页面的小工具
-│       ├── pc/          和电脑说话：约定（protocol.js）和真实的连接（link.js）
+│       ├── pc/          和电脑说话：约定（protocol.js）、真实的连接（link.js）、网页由电脑自己提供时怎么连（here.js）
 │       ├── demo/        模拟电脑，按 OK-Manager 的真实规则运行
 │       └── lang/        英文和繁体中文
 ├── android/             安卓外壳：连接电脑、保存密钥、通知
@@ -86,7 +86,7 @@ npm test             # 改完跑一下
 
 ```powershell
 npm run apk:dev      # dist/ok-mobile-dev.apk
-npm run pretend-pc   # 一台按真实约定说话的模拟电脑，配对码 123456
+npm run pretend-pc   # 一台按真实约定说话的模拟电脑，配对码 123456。浏览器也能直接打开它
 ```
 
 要在自己的手机上试开发版，让模拟电脑监听这台电脑的 Tailscale 地址：
@@ -136,17 +136,17 @@ npm run test:phone
 ## 发布
 
 1. 改 `package.json` 里的 `version`。安卓的版本号由它算出来，不用另外改。
-2. 在 `CHANGELOG.zh-CN.md` 和 `CHANGELOG.md` 顶部写上这一版，格式是 `## vX.Y.Z (YYYY-MM-DD)`。
-3. 运行三种测试，再运行 `npm run apk:release`。它在这台电脑上签名，结果是 `dist/ok-mobile.apk`。
+2. 在 `CHANGELOG.zh-CN.md` 和 `CHANGELOG.md` 顶部写上这一版，格式是 `## vX.Y.Z (YYYY-MM-DD)`。在 `README.md` 和 `README_en.md` 的「版本」里改成这一版，`npm test` 会检查；要用更新的电脑端时，也写在那里。
+3. 运行三种测试，再运行 `npm run apk:release`。它在这台电脑上签名，做出两个一样的文件：`dist/OK-Mobile-vX.Y.Z.apk` 用来发布，`dist/ok-mobile.apk` 给 OK-Manager 带上。
 4. 提交，打标签 `vX.Y.Z` 并推送。GitHub Actions 会再测一遍，标签、版本号和更新日志对不上时会失败。
-5. 通过以后，用自己的 GitHub 帐号发布。文件名不要改，下载链接靠它：
+5. 通过以后，用自己的 GitHub 帐号发布。文件名和标题里都要有版本：
 
    ```powershell
    node tools/release-notes.js vX.Y.Z dist/notes.md
-   gh release create vX.Y.Z dist/ok-mobile.apk --verify-tag --title vX.Y.Z --notes-file dist/notes.md
+   gh release create vX.Y.Z dist/OK-Mobile-vX.Y.Z.apk --verify-tag --title "OK-Mobile vX.Y.Z" --notes-file dist/notes.md
    ```
 
-6. 把同一个安装包传到百度网盘，链接变了的话，改 `README.md` 和 `docs/getting-started.md`。
+6. 把同一个文件传到百度网盘，不要改文件名。链接变了的话，改 `README.md` 和 `docs/getting-started.md`。
 
 第一次发布前，还要在 GitHub 的仓库设置里打开 Private vulnerability reporting，让别人能私下报告安全漏洞。
 
@@ -170,7 +170,8 @@ keytool -genkeypair -keystore ok-mobile.keystore -alias ok-mobile -keyalg RSA -k
 
 电脑端是 OK-Manager 的分支 [HouV001/ok-manager](https://github.com/HouV001/ok-manager) 里的「手机连接」，说明见它的 [docs/phone.md](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md)。手机和电脑之间的约定见 [PROTOCOL.md](PROTOCOL.md)，`npm run pretend-pc` 就是按它说话的模拟电脑。
 
-- OK-Manager 会把 App 一起带上，供手机下载。编译它时，把两个仓库放在同一个文件夹里，它就会取用 `ok-mobile/dist/ok-mobile.apk`。
+- OK-Manager 会把 App 和 `web/` 一起带上，供手机下载，也供浏览器直接打开。编译它时，把两个仓库放在同一个文件夹里，它就会取用 `ok-mobile/dist/ok-mobile.apk` 和 `ok-mobile/web`。
+- 网页版和 App 用同一份 `web/`。只有 App 能做的事，界面里用 `state.app` 判断；只在电脑提供的网页里才对的，用 `state.here`，或者在 `index.html` 里写 `data-only`。
 - **约定只能增加，不能改变**。手机和电脑的版本常常不一样：新字段要能缺少，旧操作要继续能用。
 - **不改变接入的项目**。只用它们公开的参数和配置，先看它们的说明再动手。
 - 要改 OK-Manager 本身时，请遵循它的[开发者文档](https://github.com/ok-oldking/ok-manager/blob/main/docs/DEVELOPMENT.md)和 PR 模板，并先看看上游有没有人在做。

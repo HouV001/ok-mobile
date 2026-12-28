@@ -1,6 +1,6 @@
 {
   "name": "ok-mobile",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "用手机控制电脑上的 OK-Manager：启动和停止任务、看进度、关闭游戏、安排计划。",
   "homepage": "https://github.com/HouV001/ok-mobile",
   "license": "AGPL-3.0-only",

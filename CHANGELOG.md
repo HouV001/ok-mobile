@@ -2,6 +2,11 @@
 
 Every version has a section `## vX.Y.Z (YYYY-MM-DD)`. It becomes part of the notes of its GitHub release.
 
+## v0.7.0 (2026-12-28)
+- Works without the app, too: on an iPhone, a tablet or another computer, open the address of the PC in a browser and enter the pairing code. The PC needs v0.1.66-phone.3 or newer.
+- The page and the app look and work the same. Only, once the page is closed, it cannot tell you that a task has finished.
+- The file of the app has its version in its name.
+
 ## v0.6.2 (2026-12-28)
 - It has a proper name now: OK-Mobile, in Chinese OK脚本手机助理. The phone shows it as OK-Mobile.
 - Only the name has changed. Install it over v0.6.1; pairing and settings stay.

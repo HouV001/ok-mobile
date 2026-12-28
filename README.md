@@ -24,6 +24,7 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 - **在手机上安排计划**：每个计划有自己的时间、星期和任务。同一个游戏的几个任务连着跑，中间不重启游戏。
 - **开始和跑完都通知**：App 没打开也会提醒，不经过任何推送服务。很多手机要先打开几个开关，App 会带你去。
 - **几台电脑都能管**：一部手机可以连几台电脑，随时切换。界面有浅色和深色。
+- **不装 App 也能用**：iPhone、平板和别的电脑，用浏览器打开电脑的网址就行。只是网页关掉以后，不会再通知你。
 
 ## 支持的游戏
 
@@ -62,16 +63,19 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 
 | 需要 | 说明 |
 |---|---|
-| 安卓手机 | 安卓 8.0 或更新 |
+| 手机 | 安卓 8.0 或更新可以装 App；iPhone、平板和别的电脑用浏览器 |
 | Windows 电脑 | 装有[带「手机连接」的 OK-Manager](https://github.com/HouV001/ok-manager/releases/latest) |
 | [Tailscale](https://tailscale.com/download) | 手机和电脑都装，登录同一个帐号，个人使用免费 |
 
 > 官方版 OK-Manager 目前没有「手机连接」，请[下载带手机连接的版本](https://github.com/HouV001/ok-manager/releases/latest)。它是官方版的[分支](https://github.com/HouV001/ok-manager)，没有代码签名，安装前请看[说明](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#安装)。还没有电脑端时，App 里可以点「先看看演示」，里面是一台模拟电脑。
 
+**版本**：手机端现在是 v0.7.0，需要电脑端 v0.1.66-phone.1 或更新；用浏览器打开时，要 v0.1.66-phone.3 或更新。两边各有自己的版本号，都写在下载的文件名里；电脑端的前半是它所基于的官方版本。装好以后，在 App 的「设置」页能看到两边各是哪一版。
+
 1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
-2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
-3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)。
-4. **配对**：打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
+2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址、网址和配对码。
+3. **安卓手机**：装上 App。从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)。
+   打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
+4. **不装 App**：用浏览器打开电脑上显示的网址，填上配对码。iPhone、平板和别的电脑都可以，每个浏览器只要填一次。
 
 详细步骤见[安装和配对](docs/getting-started.md)。
 
