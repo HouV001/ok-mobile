@@ -52,7 +52,7 @@ run('plans', async ({ page, check, sleep, textOf, shot, mode }) => {
   );
   check(
     'a plan with its own tasks for each time shows them under the time',
-    (await page.eval(`[...${plan(1)}.querySelectorAll('.times > li')].map(l=>l.querySelectorAll('.plan-task').length).join()`)) === '2,1'
+    (await page.eval(`[...${plan(1)}.querySelectorAll('.times > li')].map(l=>l.querySelectorAll('.plan-task').length).sort().join()`)) === '1,2'
   );
   await click(`${plan(0)}.querySelector('.plan-task')`);
   await click(`document.getElementById('project-task')`, 600);
@@ -101,12 +101,14 @@ run('plans', async ({ page, check, sleep, textOf, shot, mode }) => {
     await page.eval(`${plan(0)}.textContent`)
   );
   await shot('j2-plan');
-  await click(`${plan(1)}.querySelector('.time-button')`);
+  // Which of its two times is the earlier one depends on the time of day: the demo counts them from now on.
+  const ofOkww = `[...${plan(1)}.querySelectorAll('.times > li')].find(l=>l.textContent.includes('OK-WW'))`;
+  await click(`${ofOkww}.querySelector('.time-button')`);
   check('a time shows what each project runs', (await all('#time-tasks .field')).join() === 'OK-WW 跑什么无音区', await all('#time-tasks .field'));
   await click(`document.querySelector('#time-tasks .field')`, 600);
   await click(byText('#options .option', '每日任务'));
   await click(`document.getElementById('time-save')`, 800);
-  check('which can be changed there', (await page.eval(`${plan(1)}.querySelector('.plan-task .line').textContent`)) === '每日任务');
+  check('which can be changed there', (await page.eval(`${ofOkww}.querySelector('.plan-task .line').textContent`)) === '每日任务');
   // From a task into a plan, and from the queue into a new one.
   await tab('games');
   await click(byText('.card', '鸣潮'), 800);

@@ -55,6 +55,7 @@ export function run(name, body, { patch = {}, width = 390, height = 844, scheme 
       const page = await browser.page();
       await page.size(width, height, 1.5);
       await page.media({ 'prefers-color-scheme': scheme });
+      if (process.env.TZ) await page.send('Emulation.setTimezoneOverride', { timezoneId: process.env.TZ });
       await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator, 'language', { get: () => '${language}' })` });
       await page.goto(server.url);
       if (!at) await page.waitFor(`document.documentElement.dataset.link === 'online'`);
