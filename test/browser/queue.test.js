@@ -26,8 +26,10 @@ run(
     await page.waitFor(`document.getElementById('action').textContent==='正在停止…'`);
     await mode('idle');
     await page.waitFor(`!document.getElementById('last').hidden`);
-    // The first one may have finished just before.
-    check('stopped', /^(4 个任务待运行|还有 3 个没跑)$/.test(await textOf('title')) && (await textOf('last')).includes('手动队列已停止'), await textOf('title'));
+    // How many were done by then depends on how busy the computer is.
+    const left = await page.eval(`[...document.querySelectorAll('#queued li')].filter(e=>!e.innerText.includes('已完成')).length`);
+    check('stopped', (await textOf('last')).includes('手动队列已停止'), await textOf('last'));
+    check('the headline counts what is left', (await textOf('title')) === (left === 4 ? '4 个任务待运行' : `还有 ${left} 个没跑`), [left, await textOf('title')]);
     await shot('a1-stopped');
     await page.tap('#action');
     await mode('live');

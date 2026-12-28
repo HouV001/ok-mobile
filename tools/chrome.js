@@ -87,7 +87,8 @@ async function openPage(port) {
       if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
       return result.value;
     },
-    async waitFor(expression, timeout = 8000) {
+    /** GitHub's machines are sometimes several times slower than a PC, so they get longer. */
+    async waitFor(expression, timeout = process.env.CI ? 30_000 : 8000) {
       for (const end = Date.now() + timeout; Date.now() < end; await sleep(60)) if (await page.eval(`!!(${expression})`)) return true;
       throw new Error(`timeout waiting for: ${expression}`);
     },

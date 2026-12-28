@@ -60,7 +60,7 @@ Many projects have to be set up once in their own window on the PC. Emulators ar
 
 You need a phone with Android 8.0 or newer, a Windows PC with an OK-Manager that has "Phone access", and [Tailscale](https://tailscale.com/download) on both with the same account.
 
-> The official OK-Manager does not have "Phone access" yet. Please use [the fork that has it](https://github.com/HouV001/ok-manager), which has to be [built from source](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#自己编译) for now. Without a PC the app can show its demo with a simulated one: tap "See the demo first".
+> The official OK-Manager does not have "Phone access" yet. Please [download the version that has it](https://github.com/HouV001/ok-manager/releases/latest). It is a [fork](https://github.com/HouV001/ok-manager) and is not signed, so Windows may warn you before it runs. Without a PC the app can show its demo with a simulated one: tap "See the demo first".
 
 1. **Tailscale**: install it on both and sign in with the same account. If you have never used it, see [below](#how-to-use-tailscale).
 2. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows an address and a code for pairing.

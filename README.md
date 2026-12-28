@@ -63,10 +63,10 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 | 需要 | 说明 |
 |---|---|
 | 安卓手机 | 安卓 8.0 或更新 |
-| Windows 电脑 | 装有带「手机连接」的 OK-Manager |
+| Windows 电脑 | 装有[带「手机连接」的 OK-Manager](https://github.com/HouV001/ok-manager/releases/latest) |
 | [Tailscale](https://tailscale.com/download) | 手机和电脑都装，登录同一个帐号，个人使用免费 |
 
-> 官方版 OK-Manager 目前没有「手机连接」，请使用[带手机连接的分支](https://github.com/HouV001/ok-manager)。它还没有安装包，要[自己编译](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#自己编译)。还没有电脑端时，App 里可以点「先看看演示」，里面是一台模拟电脑。
+> 官方版 OK-Manager 目前没有「手机连接」，请[下载带手机连接的版本](https://github.com/HouV001/ok-manager/releases/latest)。它是官方版的[分支](https://github.com/HouV001/ok-manager)，没有代码签名，安装前请看[说明](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#安装)。还没有电脑端时，App 里可以点「先看看演示」，里面是一台模拟电脑。
 
 1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
 2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
