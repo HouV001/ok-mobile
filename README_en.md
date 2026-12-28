@@ -58,13 +58,33 @@ Many projects have to be set up once in their own window on the PC. Emulators ar
 
 ## Install
 
-You need a phone with Android 8.0 or newer, a Windows PC with an OK-Manager that has "Phone access", and Tailscale on both with the same account.
+You need a phone with Android 8.0 or newer, a Windows PC with an OK-Manager that has "Phone access", and [Tailscale](https://tailscale.com/download) on both with the same account.
 
 > The official OK-Manager does not have "Phone access" yet. Please use [the fork that has it](https://github.com/HouV001/ok-manager), which has to be [built from source](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#自己编译) for now. Without a PC the app can show its demo with a simulated one: tap "See the demo first".
 
-1. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows an address and a code for pairing.
-2. **Phone**: open that address in the browser, then download and install the app. It is also on the [download page](https://github.com/HouV001/ok-mobile/releases/latest).
-3. **Pair**: open the app, tap "Connect a PC" and enter the address and the 6 digits. This is needed only once.
+1. **Tailscale**: install it on both and sign in with the same account. If you have never used it, see [below](#how-to-use-tailscale).
+2. **PC**: open OK-Manager and turn on "Phone access" under Settings. It shows an address and a code for pairing.
+3. **Phone**: open that address in the browser, then download and install the app. It is also on the [download page](https://github.com/HouV001/ok-mobile/releases/latest).
+4. **Pair**: open the app, tap "Connect a PC" and enter the address and the 6 digits. This is needed only once.
+
+### How to use Tailscale
+
+[Tailscale](https://tailscale.com/) joins your phone and your PC in a private network that only you can use. It also works away from home, without a public IP address or any router settings, and is free for personal, non-commercial use.
+
+1. **PC**: download it from the [official page](https://tailscale.com/download/windows) and install it. Right-click its icon in the system tray, choose "Log in", and sign in in the browser.
+2. **Phone**: install it from the [official page](https://tailscale.com/download/android), or without Google Play from the [official APK](https://pkgs.tailscale.com/stable/#android). Open it, tap "Get Started", accept the VPN configuration, and sign in with **the same account** as on the PC.
+3. **Check**: once the PC is in the list of devices in Tailscale on the phone, they are connected. Its address starts with `100.` and is the one that OK-Manager shows under "Phone access".
+4. From then on, just leave Tailscale on, on both.
+
+Good to know:
+
+- Android runs only one VPN at a time. Turning on another one disconnects Tailscale.
+- A sign-in expires after 180 days by default, and nothing connects until you sign in again. To avoid that, open the menu on the right of the PC in the [admin console](https://login.tailscale.com/admin/machines) and choose "Disable key expiry".
+- Some phones stop Tailscale in the background, and notifications come late. Let it run in the background, as you do for ok-mobile.
+
+Official guides: [Windows](https://tailscale.com/docs/install/windows) · [Android](https://tailscale.com/docs/install/android)
+
+### More
 
 The detailed guides are in Chinese for now: [installing](docs/getting-started.md), [using it](docs/usage.md), [questions](docs/faq.md), [development](docs/DEVELOPMENT.md).
 

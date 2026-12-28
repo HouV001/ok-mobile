@@ -8,7 +8,7 @@
 | Windows 电脑 | 64 位 Windows 10 或 Windows 11，装有带「手机连接」的 OK-Manager |
 | [Tailscale](https://tailscale.com/download) | 手机和电脑都装，登录同一个帐号，个人使用免费 |
 
-Tailscale 把你的手机和电脑连成一个只有你能用的私人网络，在外面也能连上家里的电脑，不需要公网 IP 或设置路由器。
+Tailscale 把你的手机和电脑连成一个只有你能用的私人网络，在外面也能连上家里的电脑，不需要公网 IP 或设置路由器。第一次用请看 [Tailscale 怎么用](../README.md#tailscale-怎么用)。
 
 ## 安装
 

@@ -62,15 +62,33 @@ ok-mobile 是 [OK脚本管家（OK-Manager）](https://github.com/ok-oldking/ok-
 |---|---|
 | 安卓手机 | 安卓 8.0 或更新 |
 | Windows 电脑 | 装有带「手机连接」的 OK-Manager |
-| Tailscale | 手机和电脑都装，登录同一个帐号，个人使用免费 |
+| [Tailscale](https://tailscale.com/download) | 手机和电脑都装，登录同一个帐号，个人使用免费 |
 
 > 官方版 OK-Manager 目前没有「手机连接」，请使用[带手机连接的分支](https://github.com/HouV001/ok-manager)。它还没有安装包，要[自己编译](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#自己编译)。还没有电脑端时，App 里可以点「先看看演示」，里面是一台模拟电脑。
 
-1. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
-2. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载。
-3. **配对**：打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
+1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
+2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
+3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载。
+4. **配对**：打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
 
 详细步骤见[安装和配对](docs/getting-started.md)。
+
+### Tailscale 怎么用
+
+[Tailscale](https://tailscale.com/) 把你的手机和电脑连成一个只有你能用的私人网络。在外面也能连上家里的电脑，不用公网 IP，也不用设置路由器。个人非商业使用免费。
+
+1. **电脑**：从[官方下载页](https://tailscale.com/download/windows)下载并安装。右键点任务栏右下角的 Tailscale 图标，选「Log in」，在浏览器里登录。
+2. **手机**：从[官方下载页](https://tailscale.com/download/android)安装；没有 Google Play 时，下载[官方 APK](https://pkgs.tailscale.com/stable/#android)。打开后点「Get Started」，同意添加 VPN，再登录和电脑**同一个帐号**。
+3. **看看连上没有**：手机上 Tailscale 的设备列表里有这台电脑，就连上了。它的地址以 `100.` 开头，也就是 OK-Manager「手机连接」里显示的那个。
+4. 以后两边都让 Tailscale 开着就行。
+
+要注意：
+
+- 安卓同一时间只能开一个 VPN。打开别的代理软件时，Tailscale 会断开。
+- 登录默认 180 天过期，过期就连不上，重新登录一次就好。不想过期的话，在[管理页面](https://login.tailscale.com/admin/machines)打开那台电脑右边的菜单，选「Disable key expiry」。
+- 有的手机会在后台停掉 Tailscale，通知就会晚到。请和 ok-mobile 一样允许它在后台运行，见[常见问题](docs/faq.md#通知)。
+
+官方说明（英文）：[Windows](https://tailscale.com/docs/install/windows) · [安卓](https://tailscale.com/docs/install/android)
 
 ## 快速上手
 
