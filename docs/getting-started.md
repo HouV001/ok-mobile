@@ -14,7 +14,7 @@ Tailscale 把你的手机和电脑连成一个只有你能用的私人网络，�
 
 1. **电脑上装 OK-Manager**。官方版目前没有「手机连接」，请[下载带手机连接的版本](https://github.com/HouV001/ok-manager/releases/latest)。它没有代码签名，安装前请看[说明](https://github.com/HouV001/ok-manager/blob/main/docs/phone.md#安装)。
 2. **打开手机连接**。在 OK-Manager 的「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码，之后要再加手机时，点「添加手机」。
-3. **手机上装 App**。用手机浏览器打开电脑上显示的地址，例如 `http://100.x.x.x:5181`，下载并安装。手机提示来源未知时，允许这一次。也可以从[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 eh2k）](https://pan.baidu.com/s/1tYRTEdLT4vM1mKbQ4i3O9w?pwd=eh2k)。
+3. **手机上装 App**。用手机浏览器打开电脑上显示的地址，例如 `http://100.x.x.x:5181`，下载并安装。手机提示来源未知时，允许这一次。也可以从[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)。
 
 所有正式安装包都用同一个证书签名，它的 SHA-256 是：
 

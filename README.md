@@ -8,7 +8,7 @@
 
 [**下载最新版**](https://github.com/HouV001/ok-mobile/releases/latest) · [更新日志](CHANGELOG.zh-CN.md) · [反馈问题](https://github.com/HouV001/ok-mobile/issues) · [使用说明](docs/usage.md)
 
-国内下载：[百度网盘（提取码 eh2k）](https://pan.baidu.com/s/1tYRTEdLT4vM1mKbQ4i3O9w?pwd=eh2k)
+国内下载：[百度网盘（v0.6.2，提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)
 
 **简体中文** | [English](README_en.md)
 
@@ -70,7 +70,7 @@ OK脚本手机助理（OK-Mobile）是 [OK脚本管家（OK-Manager）](https://
 
 1. **Tailscale**：手机和电脑都装上，登录同一个帐号。第一次用请看[下面的说明](#tailscale-怎么用)。
 2. **电脑**：打开 OK-Manager，在「设置」里打开「手机连接」。第一次打开会直接显示地址和配对码。
-3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 eh2k）](https://pan.baidu.com/s/1tYRTEdLT4vM1mKbQ4i3O9w?pwd=eh2k)。
+3. **手机**：用浏览器打开电脑上显示的地址，下载并安装 App。也可以从 GitHub 的[下载页面](https://github.com/HouV001/ok-mobile/releases/latest)下载，国内可以用[百度网盘（提取码 cpd7）](https://pan.baidu.com/s/1b8K3uH8TMMAOydoy7HjMzw?pwd=cpd7)。
 4. **配对**：打开 App，点「连接电脑」，填上地址和 6 位配对码。只需要做一次。
 
 详细步骤见[安装和配对](docs/getting-started.md)。
