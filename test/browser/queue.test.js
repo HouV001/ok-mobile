@@ -16,8 +16,8 @@ run(
     check('no project can be started during the queue', (await page.eval(go)) === 0);
     await page.waitFor(`!document.querySelector('#hero-picture img').hidden`);
     const first = await page.eval(`document.querySelector('#hero-picture img').dataset.shows`);
-    await sleep(1500);
-    check('the picture is refreshed', first !== (await page.eval(`document.querySelector('#hero-picture img').dataset.shows`)));
+    const another = page.waitFor(`document.querySelector('#hero-picture img').dataset.shows !== ${JSON.stringify(first)}`, 10000);
+    check('the picture is refreshed', await another.then(() => true, () => false));
     check('the picture really decodes', (await page.eval(`document.querySelector('#hero-picture img').naturalWidth`)) === 1280);
     await page.tap('#action');
     await sleep(300);

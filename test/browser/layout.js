@@ -17,6 +17,7 @@ function problems() {
   }
   for (const e of root.querySelectorAll('h1, h2, p, .field strong, .action, .soft, .plan-steps li, .option strong')) {
     if (shown(e) && e.scrollWidth > e.clientWidth + 1) found.push(`cut off: ${name(e)}`);
+    if (shown(e) && e.matches('.field strong') && e.textContent.trim().length > 6 && e.clientWidth < 60) found.push(`squeezed to ${e.clientWidth}: ${e.textContent.trim().slice(0, 30)}`);
   }
 
   if (!dialog && document.documentElement.dataset.tab === 'home') {

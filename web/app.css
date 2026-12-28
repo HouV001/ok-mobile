@@ -343,6 +343,7 @@ dialog { color: inherit; border: 0; padding: 0; }
 .rows > :last-child { border-bottom: 1px solid var(--line); }
 .rows > :empty { border: 0; }
 #time-tasks > * + * { border-top: 1px solid var(--line); }
+#time-tasks .field > span { flex: 0 1 auto; max-width: 55%; } /* It names a project, and that can be long. */
 .field { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; text-align: left; }
 .field > span { flex: none; color: var(--muted); }
 .field > strong { flex: 1; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
