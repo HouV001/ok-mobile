@@ -182,7 +182,7 @@ export default {
   '正在读取设置…': 'Reading the settings…', '改好就会保存。不管从哪里运行这个任务，用的都是这些设置。': 'Changes are saved at once. They count wherever this task is started from.', 放进手动队列: 'Put into the queue',
   手动队列改跑这个: 'Use in the queue instead',
   '手动队列里会跑「{0}」。': 'The queue will run “{0}”.', 加到计划里: 'Add to a plan', 加到哪个计划: 'Which plan?', '已经加到计划「{0}」。': 'Added to “{0}”.',
-  '{0} 的日志': 'Log of {0}', '有新内容会自动出现。': 'New lines show up by themselves.', '打开 OK-Manager 以后，它还没有运行过。': 'It has not run since OK-Manager was opened.',
+  '{0} 的日志': 'Log of {0}', '有新内容会自动出现。': 'New lines show up by themselves.', '还没有日志。它开始运行后，会出现在这里。': 'Nothing yet. Once it runs, its log appears here.',
 
   // 计划
   每天: 'Every day', 工作日: 'Weekdays', 周末: 'Weekends', '周{0}': '{0}', 日: 'Su', 一: 'Mo', 二: 'Tu', 三: 'We', 四: 'Th', 五: 'Fr', 六: 'Sa',

@@ -35,7 +35,7 @@ async function more() {
     }
     while (list.childElementCount > KEPT) list.firstElementChild.remove();
     if (atEnd && reply.lines.length) list.scrollTop = list.scrollHeight;
-    text($('log-note'), list.childElementCount ? t`有新内容会自动出现。` : t`打开 OK-Manager 以后，它还没有运行过。`);
+    text($('log-note'), list.childElementCount ? t`有新内容会自动出现。` : t`还没有日志。它开始运行后，会出现在这里。`);
   }
   timer = setTimeout(more, AGAIN);
 }
